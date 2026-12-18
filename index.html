@@ -575,6 +575,102 @@
         </div>
 
         <!-- 하단 네비게이션 -->
+        <div class="pt-5 grid grid-cols-2 gap-2.5">
+          <button type="button" data-go-step="1" class="py-3.5 rounded-xl btn-ghost-calm font-serif-kr text-[13.5px]">
+            &larr; 이전
+          </button>
+          <button type="button" data-go-step="3" class="py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[13.5px] font-medium">
+            다음: 사전 확인 &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           3. Step 3 / 5 : 나이스(NEIS) 사전 확인
+      =========================================== -->
+      <section id="step-3" class="step-view justify-between px-6 pt-5 pb-7">
+        <div>
+          <h2 class="step-title mb-2">나이스(NEIS) 사전 확인</h2>
+          <p class="text-[12px] text-[#6E6B66] mb-5">
+            항목을 터치하시면 상세 경로와 유의사항을 확인하실 수 있습니다.
+          </p>
+
+          <!-- 배타적 아코디언 리스트 -->
+          <div id="neis-accordion-group" class="space-y-2.5">
+            <!-- 항목 1 -->
+            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
+              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
+                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">1. 주소지 확인</span>
+                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="accordion-content px-4">
+                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F]">
+                  <span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />
+                  NEIS &gt; 나의메뉴 &gt; 인사기록 &gt; 기본사항 &gt; 사용자 정보수정 &gt; <strong>주소지 확인</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 항목 2 -->
+            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
+              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
+                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">2. 세대주 / 세대원 선택</span>
+                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="accordion-content px-4">
+                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F]">
+                  <span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />
+                  NEIS &gt; 나의메뉴 &gt; 연말정산 &gt; 정산공제자료등록 &gt; <strong>세대주, 세대원 선택</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 항목 3 -->
+            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
+              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
+                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">3. 부녀자 공제 체크 유무</span>
+                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="accordion-content px-4">
+                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F]">
+                  <span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />
+                  NEIS &gt; 나의메뉴 &gt; 연말정산 &gt; 인적공제 &gt; <strong>부녀자 체크 유무 확인</strong>
+                  <p class="mt-2 p-2.5 rounded-lg bg-[#FAF9F6] text-[11.5px] text-[#6E6B66]">
+                    ※ 배우자가 없는 여성근로자로서 기본공제대상 부양가족이 있는 세대주, 또는 배우자가 있는 여성근로자로 근로소득금액 3천만원 이하
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 항목 4 -->
+            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
+              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
+                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">4. 기간제·휴직자·중도정산 안내</span>
+                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="accordion-content px-4">
+                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F] space-y-2">
+                  <p>
+                    • 임용 전 다른 학교 기간제 경력이 있을 시 <strong>중도정산원천징수영수증, 연도별급여지급현황</strong> 등 자료 필요 (<span class="text-[#2C2C2C] font-medium">NEIS 종전근무지자료등록</span>에 소득 입력 확인)
+                  </p>
+                  <p>
+                    • 기간제교원 및 휴직자도 기간 내 제출
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 하단 네비게이션 -->
         <div class="pt-6 grid grid-cols-2 gap-2.5">
           <button type="button" data-go-step="2" class="py-3.5 rounded-xl btn-ghost-calm font-serif-kr text-[13.5px]">
             &larr; 이전
