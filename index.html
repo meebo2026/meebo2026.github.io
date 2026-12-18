@@ -435,6 +435,11 @@
             차분히 따라오시면 어렵지 않게<br />
             마치실 수 있습니다.
           </p>
+
+          <!-- 담당자 맞춤 교직원 안내 문구 (비워두면 자동 숨김) -->
+          <div id="cover-note-box" class="hidden mt-6 mx-auto max-w-[330px] rounded-2xl bg-[#F4F8FB] border border-[#D2E4F1] px-4 py-3.5 text-center">
+            <p id="cover-note-text" class="text-[12px] leading-[1.7] text-[#4F5D69] m-0"></p>
+          </div>
         </div>
 
         <!-- 하단 시작 버튼 + 담당자 설정 트리거 -->
@@ -864,6 +869,13 @@
               <input type="text" id="cfg-cover-subtitle" class="cfg-input" placeholder="2026학년도 교직원 안내 (예: OO초 교직원 안내)" />
             </div>
             <div>
+              <label for="cfg-cover-note" class="cfg-label">표지 하단 교직원 안내 문구 (선택 · 줄바꿈 가능)</label>
+              <textarea id="cfg-cover-note" rows="3" class="cfg-input resize-none" placeholder="예: 제출 장소는 2층 행정실입니다.&#10;문의: 행정실 내선 123"></textarea>
+              <p class="text-[10.5px] text-[#84817B] mt-1 m-0">
+                표지 “차분히 따라오시면…” 문구 아래에 표시됩니다. 비워두면 자동으로 숨겨지며, 짧게 작성하실수록 QR 인식이 깔끔합니다.
+              </p>
+            </div>
+            <div>
               <label for="cfg-period-text" class="cfg-label">전체 제출 기간 (Step 1 표시)</label>
               <input type="text" id="cfg-period-text" class="cfg-input" placeholder="2027.01.19(화) ~ 01.22(금)" />
             </div>
@@ -1026,6 +1038,7 @@
      */
     const DEFAULT_CONFIG = {
       coverSubtitle: "2026학년도 교직원 안내",
+      coverNote: "",
       periodText: "2027.01.19(화) ~ 01.22(금)",
       timeText: "09:00 ~ 16:00",
       lunchText: "점심시간 제외 (12:00~13:00)",
@@ -1099,7 +1112,7 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
-        .replace(/\n/g, '<br>');
+        .replace(/\r?\n/g, '<br>');
     }
 
     // -------------------------------------------------------------------------
@@ -1109,6 +1122,7 @@
       const diff = {};
 
       if (cfg.coverSubtitle !== DEFAULT_CONFIG.coverSubtitle) diff.s = cfg.coverSubtitle;
+      if ((cfg.coverNote || '') !== DEFAULT_CONFIG.coverNote) diff.n = cfg.coverNote || '';
       if (cfg.periodText !== DEFAULT_CONFIG.periodText) diff.p = cfg.periodText;
       if (cfg.timeText !== DEFAULT_CONFIG.timeText) diff.t = cfg.timeText;
       if (cfg.lunchText !== DEFAULT_CONFIG.lunchText) diff.u = cfg.lunchText;
@@ -1164,6 +1178,7 @@
         const merged = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
 
         if (typeof parsed.s === 'string' && parsed.s.trim()) merged.coverSubtitle = parsed.s.trim();
+        if (typeof parsed.n === 'string') merged.coverNote = parsed.n.trim();
         if (typeof parsed.p === 'string' && parsed.p.trim()) merged.periodText = parsed.p.trim();
         if (typeof parsed.t === 'string') merged.timeText = parsed.t.trim();
         if (typeof parsed.u === 'string') merged.lunchText = parsed.u.trim();
@@ -1375,6 +1390,20 @@
       document.title = subtitleText === DEFAULT_CONFIG.coverSubtitle
         ? '2026 귀속 연말정산 안내'
         : `${subtitleText} - 2026 귀속 연말정산`;
+
+      // 1-2. 표지 하단 교직원 안내 문구 (비워두면 숨김)
+      const coverNoteBox = document.getElementById('cover-note-box');
+      const coverNoteText = document.getElementById('cover-note-text');
+      const noteVal = (activeConfig.coverNote || '').trim();
+      if (coverNoteBox && coverNoteText) {
+        if (noteVal) {
+          coverNoteText.innerHTML = formatMultilineSafe(noteVal);
+          coverNoteBox.classList.remove('hidden');
+        } else {
+          coverNoteText.innerHTML = '';
+          coverNoteBox.classList.add('hidden');
+        }
+      }
 
       // 2. Step 1 전체 제출 기간
       const periodEl = document.getElementById('display-period-text');
@@ -1645,6 +1674,7 @@
 
     function populateSettingsForm(cfg) {
       document.getElementById('cfg-cover-subtitle').value = cfg.coverSubtitle || DEFAULT_CONFIG.coverSubtitle;
+      document.getElementById('cfg-cover-note').value = cfg.coverNote || '';
       document.getElementById('cfg-period-text').value = cfg.periodText || '';
       document.getElementById('cfg-time-text').value = cfg.timeText || '';
       document.getElementById('cfg-lunch-text').value = cfg.lunchText || '';
@@ -1674,6 +1704,7 @@
 
       return {
         coverSubtitle: document.getElementById('cfg-cover-subtitle').value.trim() || DEFAULT_CONFIG.coverSubtitle,
+        coverNote: document.getElementById('cfg-cover-note').value.trim(),
         periodText: document.getElementById('cfg-period-text').value.trim() || DEFAULT_CONFIG.periodText,
         timeText: document.getElementById('cfg-time-text').value.trim(),
         lunchText: document.getElementById('cfg-lunch-text').value.trim(),
