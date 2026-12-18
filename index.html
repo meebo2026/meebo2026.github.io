@@ -419,7 +419,7 @@
         <div class="pt-2">
           <div class="flex items-center justify-center gap-2 text-[#B8C7D4]">
             <span class="w-10 h-[1px] bg-[#D6D2C9]"></span>
-            <span class="text-[10px]">✦</span>
+            <span id="cover-star-trigger" class="text-[10px] cursor-default select-none">✦</span>
             <span class="w-10 h-[1px] bg-[#D6D2C9]"></span>
           </div>
         </div>
@@ -443,7 +443,7 @@
             안내 시작하기 &rarr;
           </button>
 
-          <div class="mt-4">
+          <div id="settings-trigger-wrap" class="mt-4">
             <button type="button" id="btn-open-settings" class="inline-flex items-center gap-1 text-[11.5px] text-[#9A968F] hover:text-[#4A7A9E] bg-transparent border-none py-1.5 px-2 cursor-pointer transition">
               <span>⚙</span>
               <span class="underline underline-offset-4 decoration-[#D6D2C9]">담당자 설정 (학교별 맞춤 링크·QR 만들기)</span>
@@ -460,7 +460,7 @@
           <h2 class="step-title mb-5">2026 귀속 연말정산 안내</h2>
 
           <!-- 상단 파스텔 블루 안내문 박스 -->
-          <div class="rounded-2xl bg-[#EBF4FA] border border-[#D2E4F1] px-5 py-4 mb-4 text-center">
+          <div id="step1-guide-box" class="rounded-2xl bg-[#EBF4FA] border border-[#D2E4F1] px-5 py-4 mb-4 text-center">
             <p class="font-serif-kr text-[13px] leading-[1.75] text-[#2C2C2C] mb-3.5">
               먼저, <span class="font-semibold">2026년 귀속 연말정산 안내문</span>을<br />
               꼼꼼히 읽어주시기 바랍니다.
@@ -497,13 +497,13 @@
 
             <!-- 공제 대상 체크리스트 + 국세청 126 문의 카드 -->
             <div class="rounded-xl bg-[#F4F8FB] border border-[#D2E4F1] px-4 py-3.5">
-              <p class="text-[12px] leading-[1.65] text-[#57544F] mb-2.5">
+              <p id="step1-checklist-hint" class="text-[12px] leading-[1.65] text-[#57544F] mb-2.5">
                 공제 대상인지 궁금할 때,
                 <button type="button" data-go-step="5" class="text-[#4A7A9E] font-semibold underline decoration-[#8BB7D8] underline-offset-4 bg-transparent border-none p-0 cursor-pointer hover:text-[#2C2C2C] transition">
                   연말정산 체크리스트
                 </button>를 활용하시고
               </p>
-              <a href="tel:126" class="flex items-center justify-between pt-2 border-t border-[#DCEAF4] group no-underline">
+              <a id="step1-call-link" href="tel:126" class="flex items-center justify-between pt-2 border-t border-[#DCEAF4] group no-underline">
                 <p class="font-serif-kr text-[13.5px] font-semibold text-[#4A7A9E] m-0">
                   기타 자세한 문의는 국번 없이 <span class="underline decoration-[#9CC2DF] underline-offset-4">126</span>
                 </p>
@@ -557,110 +557,19 @@
           </div>
 
           <!-- 방문일 변경 안내 및 취합시트 버튼 -->
-          <div class="rounded-xl bg-[#F5F3EE] border border-[#E6E2DA] px-4 py-3.5">
-            <p class="text-[12px] leading-[1.6] text-[#57544F] mb-2.5">
-              대기시간을 줄이기 위해 임의 지정해 두었으나, <strong>방문일 취합시트</strong>에서 예상 방문자 수를 확인하신 뒤 직접 변경하실 수 있습니다.
-              <span class="block text-[11px] text-[#84817B] mt-0.5">* 모바일에서 변경 시 구글시트 앱 설치 필요</span>
-            </p>
-            <button type="button" data-link-key="scheduleSheet" data-link-label="연말정산 방문일 취합시트" class="w-full py-2.5 rounded-lg bg-white border border-[#D2E4F1] text-[#4A7A9E] text-[12.5px] font-medium flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#EBF4FA] transition">
-              <span>방문일 취합시트 열기</span>
-              <span>&nearr;</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 하단 네비게이션 -->
-        <div class="pt-5 grid grid-cols-2 gap-2.5">
-          <button type="button" data-go-step="1" class="py-3.5 rounded-xl btn-ghost-calm font-serif-kr text-[13.5px]">
-            &larr; 이전
-          </button>
-          <button type="button" data-go-step="3" class="py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[13.5px] font-medium">
-            다음: 사전 확인 &rarr;
-          </button>
-        </div>
-      </section>
-
-      <!-- ==========================================
-           3. Step 3 / 5 : 나이스(NEIS) 사전 확인
-      =========================================== -->
-      <section id="step-3" class="step-view justify-between px-6 pt-5 pb-7">
-        <div>
-          <h2 class="step-title mb-2">나이스(NEIS) 사전 확인</h2>
-          <p class="text-[12px] text-[#6E6B66] mb-5">
-            항목을 터치하시면 상세 경로와 유의사항을 확인하실 수 있습니다.
-          </p>
-
-          <!-- 배타적 아코디언 리스트 -->
-          <div id="neis-accordion-group" class="space-y-2.5">
-            <!-- 항목 1 -->
-            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
-              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
-                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">1. 주소지 확인</span>
-                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
+          <div id="step2-sheet-box" class="rounded-xl bg-[#F5F3EE] border border-[#E6E2DA] px-4 py-3.5">
+            <div id="step2-sheet-link-content">
+              <p class="text-[12px] leading-[1.6] text-[#57544F] mb-2.5">
+                대기시간을 줄이기 위해 임의 지정해 두었으나, <strong>방문일 취합시트</strong>에서 예상 방문자 수를 확인하신 뒤 직접 변경하실 수 있습니다.
+                <span class="block text-[11px] text-[#84817B] mt-0.5">* 모바일에서 변경 시 구글시트 앱 설치 필요</span>
+              </p>
+              <button type="button" data-link-key="scheduleSheet" data-link-label="연말정산 방문일 취합시트" class="w-full py-2.5 rounded-lg bg-white border border-[#D2E4F1] text-[#4A7A9E] text-[12.5px] font-medium flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#EBF4FA] transition">
+                <span>방문일 취합시트 열기</span>
+                <span>&nearr;</span>
               </button>
-              <div class="accordion-content px-4">
-                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F]">
-                  <span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />
-                  NEIS &gt; 나의메뉴 &gt; 인사기록 &gt; 기본사항 &gt; 사용자 정보수정 &gt; <strong>주소지 확인</strong>
-                </div>
-              </div>
             </div>
-
-            <!-- 항목 2 -->
-            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
-              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
-                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">2. 세대주 / 세대원 선택</span>
-                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="accordion-content px-4">
-                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F]">
-                  <span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />
-                  NEIS &gt; 나의메뉴 &gt; 연말정산 &gt; 정산공제자료등록 &gt; <strong>세대주, 세대원 선택</strong>
-                </div>
-              </div>
-            </div>
-
-            <!-- 항목 3 -->
-            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
-              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
-                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">3. 부녀자 공제 체크 유무</span>
-                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="accordion-content px-4">
-                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F]">
-                  <span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />
-                  NEIS &gt; 나의메뉴 &gt; 연말정산 &gt; 인적공제 &gt; <strong>부녀자 체크 유무 확인</strong>
-                  <p class="mt-2 p-2.5 rounded-lg bg-[#FAF9F6] text-[11.5px] text-[#6E6B66]">
-                    ※ 배우자가 없는 여성근로자로서 기본공제대상 부양가족이 있는 세대주, 또는 배우자가 있는 여성근로자로 근로소득금액 3천만원 이하
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- 항목 4 -->
-            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
-              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
-                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">4. 기간제·휴직자·중도정산 안내</span>
-                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="accordion-content px-4">
-                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F] space-y-2">
-                  <p>
-                    • 임용 전 다른 학교 기간제 경력이 있을 시 <strong>중도정산원천징수영수증, 연도별급여지급현황</strong> 등 자료 필요 (<span class="text-[#2C2C2C] font-medium">NEIS 종전근무지자료등록</span>에 소득 입력 확인)
-                  </p>
-                  <p>
-                    • 기간제교원 및 휴직자도 기간 내 제출
-                  </p>
-                </div>
-              </div>
+            <div id="step2-sheet-alt-content" class="hidden">
+              <p id="step2-sheet-alt-text" class="text-[12px] leading-[1.65] text-[#57544F] m-0 text-center"></p>
             </div>
           </div>
         </div>
@@ -723,13 +632,13 @@
       <section id="step-5" class="step-view justify-between px-6 pt-5 pb-7">
         <div>
           <h2 class="step-title mb-2">관련 자료 및 문의처</h2>
-          <p class="text-[12px] text-[#6E6B66] mb-5">
+          <p id="step5-guide-text" class="text-[12px] text-[#6E6B66] mb-5">
             필요한 안내문과 체크리스트를 내려받아 확인해 주세요.
           </p>
 
           <!-- 자료 다운로드 카드 -->
-          <div class="space-y-2.5 mb-5">
-            <button type="button" data-link-key="guidePdf" data-link-label="연말정산 안내문 PDF" class="w-full rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5 flex items-center justify-between hover:border-[#B8C7D4] cursor-pointer transition text-left">
+          <div id="step5-links-group" class="space-y-2.5 mb-5">
+            <button id="step5-btn-guide" type="button" data-link-key="guidePdf" data-link-label="연말정산 안내문 PDF" class="w-full rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5 flex items-center justify-between hover:border-[#B8C7D4] cursor-pointer transition text-left">
               <div class="flex items-center gap-3">
                 <span class="w-8 h-8 rounded-lg bg-[#EBF4FA] text-[#6A99BC] flex items-center justify-center shrink-0 text-sm">
                   📄
@@ -742,7 +651,7 @@
               <span class="text-[#84817B] text-xs">&nearr;</span>
             </button>
 
-            <button type="button" data-link-key="checklist" data-link-label="연말정산 자가 체크리스트" class="w-full rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5 flex items-center justify-between hover:border-[#B8C7D4] cursor-pointer transition text-left">
+            <button id="step5-btn-checklist" type="button" data-link-key="checklist" data-link-label="연말정산 자가 체크리스트" class="w-full rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5 flex items-center justify-between hover:border-[#B8C7D4] cursor-pointer transition text-left">
               <div class="flex items-center gap-3">
                 <span class="w-8 h-8 rounded-lg bg-[#EBF4FA] text-[#6A99BC] flex items-center justify-center shrink-0 text-sm">
                   📋
@@ -755,7 +664,7 @@
               <span class="text-[#84817B] text-xs">&nearr;</span>
             </button>
 
-            <button type="button" data-link-key="bookletPdf" data-link-label="2026년 연말정산 신고안내 책자 PDF" class="w-full rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5 flex items-center justify-between hover:border-[#B8C7D4] cursor-pointer transition text-left">
+            <button id="step5-btn-booklet" type="button" data-link-key="bookletPdf" data-link-label="2026년 연말정산 신고안내 책자 PDF" class="w-full rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5 flex items-center justify-between hover:border-[#B8C7D4] cursor-pointer transition text-left">
               <div class="flex items-center gap-3">
                 <span class="w-8 h-8 rounded-lg bg-[#EBF4FA] text-[#6A99BC] flex items-center justify-center shrink-0 text-sm">
                   📖
@@ -876,24 +785,38 @@
 
           <!-- 2. 외부 링크 4종 -->
           <div class="space-y-3">
-            <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] border-b border-[#E6E2DA] pb-1.5 m-0">
-              2. 자료 및 시트 링크 (구글드라이브 등)
-            </p>
+            <div class="border-b border-[#E6E2DA] pb-1.5">
+              <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] m-0">
+                2. 자료 및 시트 링크 (구글드라이브 등)
+              </p>
+              <p class="text-[11px] text-[#84817B] mt-1 m-0">
+                링크를 비워두면 교직원 화면(배포 링크·QR)에서 해당 버튼·안내 박스가 자동으로 숨겨집니다.
+              </p>
+            </div>
             <div>
               <label for="cfg-link-guide" class="cfg-label">① 연말정산 안내문 PDF 링크</label>
-              <input type="url" id="cfg-link-guide" class="cfg-input" placeholder="https://..." />
+              <input type="url" id="cfg-link-guide" class="cfg-input" placeholder="https://... (비우면 자동 숨김)" />
             </div>
             <div>
               <label for="cfg-link-sheet" class="cfg-label">② 방문일 취합시트 (구글시트) 링크</label>
               <input type="url" id="cfg-link-sheet" class="cfg-input" placeholder="https://docs.google.com/spreadsheets/..." />
+              <div class="mt-2 pl-2 border-l-2 border-[#D2E4F1]">
+                <label for="cfg-sheet-alt" class="text-[11px] font-semibold text-[#57544F] block mb-1">
+                  ↳ 취합시트 미사용 시 대체 안내 문구 (선택)
+                </label>
+                <textarea id="cfg-sheet-alt" rows="2" class="cfg-input resize-none" placeholder="예: 방문일 변경 문의는 행정실(내선 000)로 연락해 주세요."></textarea>
+                <p class="text-[10.5px] text-[#84817B] mt-1 m-0">
+                  시트 링크와 이 문구를 모두 비워두면 Step 2의 변경 안내 박스 전체가 숨겨집니다.
+                </p>
+              </div>
             </div>
             <div>
               <label for="cfg-link-checklist" class="cfg-label">③ 연말정산 자가 체크리스트 링크</label>
-              <input type="url" id="cfg-link-checklist" class="cfg-input" placeholder="https://..." />
+              <input type="url" id="cfg-link-checklist" class="cfg-input" placeholder="https://... (비우면 자동 숨김)" />
             </div>
             <div>
               <label for="cfg-link-booklet" class="cfg-label">④ 2026년 연말정산 신고안내 책자 PDF 링크</label>
-              <input type="url" id="cfg-link-booklet" class="cfg-input" placeholder="https://..." />
+              <input type="url" id="cfg-link-booklet" class="cfg-input" placeholder="https://... (비우면 자동 숨김)" />
             </div>
           </div>
 
@@ -964,6 +887,12 @@
               <p class="text-[11px] text-[#57544F] mt-1 m-0">
                 아래 주소나 QR 코드를 가정통신문·메신저로 공유해 주세요.
               </p>
+              <p class="text-[11px] text-[#4A7A9E] font-medium mt-1 m-0">
+                배포된 링크·QR로 접속하면 설정 버튼이 자동으로 숨겨집니다. 비워둔 링크는 배포 화면에서 자동으로 숨겨지며, 대체 안내 문구를 입력한 경우 해당 문구로 표시됩니다.
+              </p>
+              <p id="default-url-notice" class="hidden text-[11px] text-[#7A5E21] bg-[#FFF9EB] border border-[#F0DFB4] rounded-lg px-2.5 py-1.5 mt-2 m-0">
+                변경된 설정이 없어 공용 기본 주소가 생성되었습니다.
+              </p>
             </div>
 
             <!-- 생성된 URL 표시 -->
@@ -1004,6 +933,7 @@
       periodText: "2027.01.19(화) ~ 01.22(금)",
       timeText: "09:00 ~ 16:00",
       lunchText: "점심시간 제외 (12:00~13:00)",
+      sheetAltText: "",
       links: {
         guidePdf: "#",
         scheduleSheet: "#",
@@ -1044,6 +974,27 @@
     let currentScheduleIdx = 0;
     let transitionTimer = null;
     let isQRReady = false;
+    let isDeployedMode = false;
+    let isPreviewDeployed = false;
+    let starTapCount = 0;
+    let starTapTimer = null;
+
+    // 안전한 URL 정규화 및 유효성 판별
+    function normalizeSafeUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (!trimmed || trimmed === '#') return '';
+      if (/^(javascript|data|vbscript):/i.test(trimmed)) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function isValidLink(url) {
+      return normalizeSafeUrl(url) !== '';
+    }
+
+    function shouldHideEmptyLinks() {
+      return isDeployedMode || isPreviewDeployed;
+    }
 
     // HTML 이스케이프 및 줄바꿈(<br>) 안전 변환
     function formatMultilineSafe(text) {
@@ -1065,6 +1016,7 @@
       if (cfg.periodText !== DEFAULT_CONFIG.periodText) diff.p = cfg.periodText;
       if (cfg.timeText !== DEFAULT_CONFIG.timeText) diff.t = cfg.timeText;
       if (cfg.lunchText !== DEFAULT_CONFIG.lunchText) diff.u = cfg.lunchText;
+      if ((cfg.sheetAltText || '') !== DEFAULT_CONFIG.sheetAltText) diff.a = cfg.sheetAltText || '';
 
       const linkDiff = {};
       if (cfg.links.guidePdf !== DEFAULT_CONFIG.links.guidePdf) linkDiff.g = cfg.links.guidePdf;
@@ -1112,12 +1064,14 @@
         if (!jsonStr) return null;
 
         const parsed = JSON.parse(jsonStr);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
         const merged = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
 
         if (typeof parsed.s === 'string' && parsed.s.trim()) merged.coverSubtitle = parsed.s.trim();
         if (typeof parsed.p === 'string' && parsed.p.trim()) merged.periodText = parsed.p.trim();
         if (typeof parsed.t === 'string') merged.timeText = parsed.t.trim();
         if (typeof parsed.u === 'string') merged.lunchText = parsed.u.trim();
+        if (typeof parsed.a === 'string') merged.sheetAltText = parsed.a.trim();
 
         if (parsed.l && typeof parsed.l === 'object') {
           if (typeof parsed.l.g === 'string') merged.links.guidePdf = parsed.l.g;
@@ -1235,9 +1189,88 @@
       loadChecklistState();
     }
 
-    function applyConfigToUI(cfg) {
+    function renderSheetBox() {
+      const sheetBox = document.getElementById('step2-sheet-box');
+      const linkContent = document.getElementById('step2-sheet-link-content');
+      const altContent = document.getElementById('step2-sheet-alt-content');
+      const altTextEl = document.getElementById('step2-sheet-alt-text');
+      if (!sheetBox || !linkContent || !altContent || !altTextEl) return;
+
+      const hasSheetLink = isValidLink(activeConfig.links.scheduleSheet);
+      const altText = (activeConfig.sheetAltText || '').trim();
+
+      if (hasSheetLink) {
+        sheetBox.classList.remove('hidden');
+        linkContent.classList.remove('hidden');
+        altContent.classList.add('hidden');
+      } else if (altText !== '') {
+        sheetBox.classList.remove('hidden');
+        linkContent.classList.add('hidden');
+        altContent.classList.remove('hidden');
+        altTextEl.innerHTML = formatMultilineSafe(altText);
+      } else if (shouldHideEmptyLinks()) {
+        sheetBox.classList.add('hidden');
+      } else {
+        sheetBox.classList.remove('hidden');
+        linkContent.classList.remove('hidden');
+        altContent.classList.add('hidden');
+      }
+    }
+
+    function renderOptionalLinkVisibility() {
+      const hideEmpty = shouldHideEmptyLinks();
+
+      // Step 1: 안내문 PDF 박스 & 체크리스트 안내 문구
+      const step1GuideBox = document.getElementById('step1-guide-box');
+      if (step1GuideBox) {
+        step1GuideBox.classList.toggle('hidden', hideEmpty && !isValidLink(activeConfig.links.guidePdf));
+      }
+
+      const step1ChecklistHint = document.getElementById('step1-checklist-hint');
+      const step1CallLink = document.getElementById('step1-call-link');
+      const hideChecklistHint = hideEmpty && !isValidLink(activeConfig.links.checklist);
+      if (step1ChecklistHint) {
+        step1ChecklistHint.classList.toggle('hidden', hideChecklistHint);
+      }
+      if (step1CallLink) {
+        step1CallLink.classList.toggle('pt-2', !hideChecklistHint);
+        step1CallLink.classList.toggle('border-t', !hideChecklistHint);
+        step1CallLink.classList.toggle('border-[#DCEAF4]', !hideChecklistHint);
+      }
+
+      // Step 2: 방문일 취합시트 박스 / 대체 안내 문구
+      renderSheetBox();
+
+      // Step 5: 자료 버튼 3종 자동 숨김
+      const btnGuide = document.getElementById('step5-btn-guide');
+      const btnChecklist = document.getElementById('step5-btn-checklist');
+      const btnBooklet = document.getElementById('step5-btn-booklet');
+      const linksGroup = document.getElementById('step5-links-group');
+      const guideText = document.getElementById('step5-guide-text');
+
+      const showGuide = !hideEmpty || isValidLink(activeConfig.links.guidePdf);
+      const showChecklist = !hideEmpty || isValidLink(activeConfig.links.checklist);
+      const showBooklet = !hideEmpty || isValidLink(activeConfig.links.bookletPdf);
+
+      if (btnGuide) btnGuide.classList.toggle('hidden', !showGuide);
+      if (btnChecklist) btnChecklist.classList.toggle('hidden', !showChecklist);
+      if (btnBooklet) btnBooklet.classList.toggle('hidden', !showBooklet);
+
+      const allHidden = !showGuide && !showChecklist && !showBooklet;
+      if (linksGroup) linksGroup.classList.toggle('hidden', allHidden);
+      if (guideText) {
+        guideText.textContent = allHidden
+          ? '추가 안내 자료가 필요하신 경우 아래 상담센터로 문의해 주세요.'
+          : '필요한 안내문과 체크리스트를 내려받아 확인해 주세요.';
+      }
+    }
+
+    function applyConfigToUI(cfg, previewDeployed) {
       activeConfig = cfg;
       CONFIG_LINKS = activeConfig.links;
+      if (typeof previewDeployed === 'boolean') {
+        isPreviewDeployed = previewDeployed;
+      }
 
       // 1. 표지 부제 및 브라우저 제목
       const coverSub = document.getElementById('cover-subtitle');
@@ -1268,6 +1301,9 @@
 
       // 4. Step 4 체크리스트 동적 렌더링
       renderChecklists();
+
+      // 5. 빈 링크 자동 숨김 & 대체 안내 문구 반영
+      renderOptionalLinkVisibility();
     }
 
     // 1. 부드러운 교차 슬라이드 화면 이동 함수 (0: 표지, 1~5: 본문 단계, 6: 완료 화면)
@@ -1400,11 +1436,15 @@
 
     // 5. 설정된 외부 링크 열기
     function openConfiguredLink(key, label) {
-      const url = CONFIG_LINKS[key];
-      if (url && url.trim() !== '' && url.trim() !== '#') {
+      const url = normalizeSafeUrl(CONFIG_LINKS[key]);
+      if (url) {
         window.open(url, '_blank', 'noopener,noreferrer');
       } else {
-        showToast(`[${label}] 링크가 아직 연결되지 않았습니다.\n표지 하단 [담당자 설정]에서 주소를 입력해 주세요.`);
+        if (shouldHideEmptyLinks()) {
+          showToast(`[${label}] 링크가 등록되지 않았습니다.\n학교 담당자에게 문의해 주세요.`);
+        } else {
+          showToast(`[${label}] 링크가 아직 연결되지 않았습니다.\n표지 하단 [담당자 설정]에서 주소를 입력해 주세요.`);
+        }
       }
     }
 
@@ -1512,11 +1552,11 @@
       document.getElementById('cfg-period-text').value = cfg.periodText || '';
       document.getElementById('cfg-time-text').value = cfg.timeText || '';
       document.getElementById('cfg-lunch-text').value = cfg.lunchText || '';
-      document.getElementById('cfg-link-guide').value = (cfg.links.guidePdf && cfg.links.guidePdf !== '#') ? cfg.links.guidePdf : '';
-      document.getElementById('cfg-link-sheet').value = (cfg.links.scheduleSheet && cfg.links.scheduleSheet !== '#') ? cfg.links.scheduleSheet : '';
-      document.getElementById('cfg-link-checklist').value = (cfg.links.checklist && cfg.links.checklist !== '#') ? cfg.links.checklist : '';
-      document.getElementById('cfg-link-booklet').value = (cfg.links.bookletPdf && cfg.links.bookletPdf !== '#') ? cfg.links.bookletPdf : '';
-
+      document.getElementById('cfg-sheet-alt').value = cfg.sheetAltText || '';
+      document.getElementById('cfg-link-guide').value = isValidLink(cfg.links.guidePdf) ? normalizeSafeUrl(cfg.links.guidePdf) : '';
+      document.getElementById('cfg-link-sheet').value = isValidLink(cfg.links.scheduleSheet) ? normalizeSafeUrl(cfg.links.scheduleSheet) : '';
+      document.getElementById('cfg-link-checklist').value = isValidLink(cfg.links.checklist) ? normalizeSafeUrl(cfg.links.checklist) : '';
+      document.getElementById('cfg-link-booklet').value = isValidLink(cfg.links.bookletPdf) ? normalizeSafeUrl(cfg.links.bookletPdf) : '';
       draftSchedule = JSON.parse(JSON.stringify(cfg.schedule));
       draftReqDocs = [...cfg.requiredDocs];
       draftOptDocs = [...cfg.optionalDocs];
@@ -1541,11 +1581,12 @@
         periodText: document.getElementById('cfg-period-text').value.trim() || DEFAULT_CONFIG.periodText,
         timeText: document.getElementById('cfg-time-text').value.trim(),
         lunchText: document.getElementById('cfg-lunch-text').value.trim(),
+        sheetAltText: document.getElementById('cfg-sheet-alt').value.trim(),
         links: {
-          guidePdf: document.getElementById('cfg-link-guide').value.trim() || '#',
-          scheduleSheet: document.getElementById('cfg-link-sheet').value.trim() || '#',
-          checklist: document.getElementById('cfg-link-checklist').value.trim() || '#',
-          bookletPdf: document.getElementById('cfg-link-booklet').value.trim() || '#'
+          guidePdf: normalizeSafeUrl(document.getElementById('cfg-link-guide').value) || '#',
+          scheduleSheet: normalizeSafeUrl(document.getElementById('cfg-link-sheet').value) || '#',
+          checklist: normalizeSafeUrl(document.getElementById('cfg-link-checklist').value) || '#',
+          bookletPdf: normalizeSafeUrl(document.getElementById('cfg-link-booklet').value) || '#'
         },
         schedule: cleanedSchedule.length > 0 ? cleanedSchedule : JSON.parse(JSON.stringify(DEFAULT_CONFIG.schedule)),
         requiredDocs: cleanedReq.length > 0 ? cleanedReq : [...DEFAULT_CONFIG.requiredDocs],
@@ -1672,10 +1713,17 @@
     // -------------------------------------------------------------------------
     function syncFromUrlHash() {
       const decoded = decodeConfigFromHash(window.location.hash);
+      const settingsWrap = document.getElementById('settings-trigger-wrap');
       if (decoded) {
-        applyConfigToUI(decoded);
+        isDeployedMode = true;
+        isPreviewDeployed = false;
+        applyConfigToUI(decoded, false);
+        if (settingsWrap) settingsWrap.classList.add('hidden');
       } else {
-        applyConfigToUI(JSON.parse(JSON.stringify(DEFAULT_CONFIG)));
+        isDeployedMode = false;
+        isPreviewDeployed = false;
+        applyConfigToUI(JSON.parse(JSON.stringify(DEFAULT_CONFIG)), false);
+        if (settingsWrap) settingsWrap.classList.remove('hidden');
       }
     }
 
@@ -1740,15 +1788,35 @@
       const modal = document.getElementById('settings-modal');
       const openSettingsBtn = document.getElementById('btn-open-settings');
       const closeSettingsBtn = document.getElementById('btn-close-settings');
+      const coverStarTrigger = document.getElementById('cover-star-trigger');
 
       if (window.location.protocol === 'file:') {
         document.getElementById('local-file-notice')?.classList.remove('hidden');
       }
 
-      openSettingsBtn.addEventListener('click', () => {
+      const openSettingsModal = () => {
         populateSettingsForm(activeConfig);
         modal.classList.add('open');
-      });
+      };
+
+      openSettingsBtn.addEventListener('click', openSettingsModal);
+
+      // 숨은 재오픈 기능: 표지 상단 ✦을 1.5초 이내 5번 연속 터치
+      if (coverStarTrigger) {
+        coverStarTrigger.addEventListener('click', () => {
+          starTapCount += 1;
+          clearTimeout(starTapTimer);
+          if (starTapCount >= 5) {
+            starTapCount = 0;
+            openSettingsModal();
+            showToast('담당자 설정 창을 열었습니다.');
+          } else {
+            starTapTimer = setTimeout(() => {
+              starTapCount = 0;
+            }, 1500);
+          }
+        });
+      }
 
       closeSettingsBtn.addEventListener('click', () => {
         modal.classList.remove('open');
@@ -1763,7 +1831,7 @@
       // 설정 적용 및 공유 링크·QR 생성
       document.getElementById('btn-generate-share').addEventListener('click', () => {
         const newCfg = readSettingsForm();
-        applyConfigToUI(newCfg);
+        applyConfigToUI(newCfg, true);
 
         const hash = encodeConfigToHash(newCfg);
         const baseUrl = window.location.href.split('#')[0];
@@ -1778,8 +1846,12 @@
 
         const resultBox = document.getElementById('share-result-box');
         const urlOutput = document.getElementById('generated-url-output');
+        const defaultUrlNotice = document.getElementById('default-url-notice');
         urlOutput.value = shareUrl;
         resultBox.classList.remove('hidden');
+        if (defaultUrlNotice) {
+          defaultUrlNotice.classList.toggle('hidden', hash !== '');
+        }
 
         renderQRCodeToCanvas(shareUrl);
         resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1789,10 +1861,14 @@
       // 기본값 초기화
       document.getElementById('btn-reset-defaults').addEventListener('click', () => {
         const fresh = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        isDeployedMode = false;
+        isPreviewDeployed = false;
         populateSettingsForm(fresh);
-        applyConfigToUI(fresh);
+        applyConfigToUI(fresh, false);
         isQRReady = false;
+        document.getElementById('settings-trigger-wrap')?.classList.remove('hidden');
         document.getElementById('share-result-box').classList.add('hidden');
+        document.getElementById('default-url-notice')?.classList.add('hidden');
         try {
           window.history.replaceState(null, '', window.location.pathname + window.location.search);
         } catch (e) {}
