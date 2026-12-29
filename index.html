@@ -437,7 +437,7 @@
           </p>
 
           <!-- 담당자 맞춤 교직원 안내 문구 (비워두면 자동 숨김) -->
-          <div id="cover-note-box" class="hidden mt-6 mx-auto max-w-[330px] rounded-2xl bg-[#F4F8FB] border border-[#D2E4F1] px-4 py-3.5 text-center">
+          <div id="cover-note-box" class="hidden mt-6 mx-auto max-w-[330px] rounded-2xl bg-[#F4F8FB] border border-[#D2E4F1] px-4 py-3.5 text-left">
             <p id="cover-note-text" class="text-[12px] leading-[1.7] text-[#4F5D69] m-0"></p>
           </div>
         </div>
@@ -803,7 +803,7 @@
               <input type="text" id="cfg-cover-subtitle" class="cfg-input" placeholder="2026학년도 교직원 안내 (예: OO초 교직원 안내)" />
             </div>
             <div>
-              <label for="cfg-cover-note" class="cfg-label">표지 하단 교직원 안내 문구 (선택 · 줄바꿈 가능)</label>
+              <label for="cfg-cover-note" class="cfg-label">표지 하단 교직원 안내 문구 (수정 가능)</label>
               <textarea id="cfg-cover-note" rows="3" class="cfg-input resize-none" placeholder="예: 제출 장소는 2층 행정실입니다.&#10;문의: 행정실 내선 123"></textarea>
               <p class="text-[10.5px] text-[#84817B] mt-1 m-0">
                 표지 “차분히 따라오시면…” 문구 아래에 표시됩니다. 비워두면 자동으로 숨겨지며, 짧게 작성하실수록 QR 인식이 깔끔합니다.
@@ -1012,7 +1012,7 @@
      */
     const DEFAULT_CONFIG = {
       coverSubtitle: "2026학년도 교직원 안내",
-      coverNote: "",
+      coverNote: "· 기간 내 연말정산을 하지 못하시거나, 공제누락 등으로 연말정산 수정신고 발생하시는 분은 5월 종합소득세 신고 시 개인적으로 연말정산 실시하셔야 합니다.\n(교육청 통합급여로 기간 내 미제출시 추가 연말정산 불가)\n\n· 입력 및 제출자료에 대한 책임은 본인에게 있습니다.\n연말정산 관련 자료를 신중히 작성해 주시기 바랍니다.\n\n· 학교 홈페이지 공지사항에 동일내용 탑재예정입니다.",
       periodText: "2027.01.19(화) ~ 01.22(금)",
       timeText: "09:00 ~ 16:00",
       lunchText: "점심시간 제외 (12:00~13:00)",
@@ -1060,7 +1060,7 @@
         {
           title: "4. 기간제·휴직자·중도정산 안내",
           path: "",
-          note: "• 임용 전 다른 학교 기간제 경력이 있을 시 중도정산원천징수영수증, 연도별급여지급현황 등 자료 필요 (NEIS 종전근무지자료등록에 소득 입력 확인)\n• 기간제교원 및 휴직자도 기간 내 제출"
+          note: "• 임용 전 다른 학교 기간제 경력이 있을 시 중도정산원천징수영수증, 연도별급여지급현황 등 자료 필요 (NEIS 종전근무지자료등록에 소득 입력 확인)\n• 기간제교원 및 휴직자도 기간 내 제출(근로소득 발생 달의 공제자료만 다운받아 작성)\n- 1,2월 근로하지않고 3~12월 근무: 국세청 pdf 3~12월 자료 다운로드\n- 1,2월 A학교 근무, 3~12월 해당교 근무: 국세청 pdf 1~12월 자료 다운로드"
         }
       ]
     };
@@ -1427,7 +1427,13 @@
       const noteVal = (activeConfig.coverNote || '').trim();
       if (coverNoteBox && coverNoteText) {
         if (noteVal) {
-          coverNoteText.innerHTML = formatMultilineSafe(noteVal);
+          coverNoteText.innerHTML = noteVal.split(/\n\s*\n/).map((block) => {
+            const match = block.match(/^([·•\-])\s*([\s\S]*)$/);
+            if (match) {
+              return `<span class="flex items-start gap-1.5"><span class="shrink-0">${match[1]}</span><span>${formatMultilineSafe(match[2])}</span></span>`;
+            }
+            return `<span class="block">${formatMultilineSafe(block)}</span>`;
+          }).join('<span class="block h-2.5"></span>');
           coverNoteBox.classList.remove('hidden');
         } else {
           coverNoteText.innerHTML = '';
@@ -1479,13 +1485,22 @@
         const hasPath = Boolean((item.path || '').trim());
         const hasNote = Boolean((item.note || '').trim());
 
+        const formatNoteHanging = (text) => String(text || '').split(/\r?\n/).map((line) => {
+          if (!line.trim()) return '<span class="block h-1.5"></span>';
+          const match = line.match(/^([·•\-※])\s*(.*)$/);
+          if (match) {
+            return `<span class="flex items-start gap-1.5"><span class="shrink-0">${match[1]}</span><span>${formatMultilineSafe(match[2])}</span></span>`;
+          }
+          return `<span class="block">${formatMultilineSafe(line)}</span>`;
+        }).join('');
+
         if (hasPath) {
           bodyHtml += `<span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />${formatMultilineSafe(item.path)}`;
           if (hasNote) {
-            bodyHtml += `<p class="mt-2 p-2.5 rounded-lg bg-[#FAF9F6] text-[11.5px] text-[#6E6B66]">${formatMultilineSafe(item.note)}</p>`;
+            bodyHtml += `<div class="mt-2 p-2.5 rounded-lg bg-[#FAF9F6] text-[11.5px] text-[#6E6B66] space-y-1">${formatNoteHanging(item.note)}</div>`;
           }
         } else if (hasNote) {
-          bodyHtml += `<div class="space-y-2">${formatMultilineSafe(item.note)}</div>`;
+          bodyHtml += `<div class="space-y-1.5">${formatNoteHanging(item.note)}</div>`;
         }
 
         wrapper.innerHTML = `
@@ -2107,15 +2122,7 @@
           window.goToStep(step);
         });
       });
-
-      // Step 3 아코디언
-      document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          const itemEl = trigger.closest('.accordion-item');
-          window.toggleAccordionItem(itemEl);
-        });
-      });
-
+     
       const resetBtn = document.getElementById('btn-reset-checklist');
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
