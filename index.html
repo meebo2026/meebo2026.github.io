@@ -600,78 +600,9 @@
             항목을 터치하시면 상세 경로와 유의사항을 확인하실 수 있습니다.
           </p>
 
-          <!-- 배타적 아코디언 리스트 -->
+          <!-- 배타적 아코디언 리스트 (JS 동적 렌더링) -->
           <div id="neis-accordion-group" class="space-y-2.5">
-            <!-- 항목 1 -->
-            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
-              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
-                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">1. 주소지 확인</span>
-                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="accordion-content px-4">
-                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F]">
-                  <span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />
-                  NEIS &gt; 나의메뉴 &gt; 인사기록 &gt; 기본사항 &gt; 사용자 정보수정 &gt; <strong>주소지 확인</strong>
-                </div>
-              </div>
-            </div>
-
-            <!-- 항목 2 -->
-            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
-              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
-                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">2. 세대주 / 세대원 선택</span>
-                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="accordion-content px-4">
-                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F]">
-                  <span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />
-                  NEIS &gt; 나의메뉴 &gt; 연말정산 &gt; 정산공제자료등록 &gt; <strong>세대주, 세대원 선택</strong>
-                </div>
-              </div>
-            </div>
-
-            <!-- 항목 3 -->
-            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
-              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
-                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">3. 부녀자 공제 체크 유무</span>
-                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="accordion-content px-4">
-                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F]">
-                  <span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />
-                  NEIS &gt; 나의메뉴 &gt; 연말정산 &gt; 인적공제 &gt; <strong>부녀자 체크 유무 확인</strong>
-                  <p class="mt-2 p-2.5 rounded-lg bg-[#FAF9F6] text-[11.5px] text-[#6E6B66]">
-                    ※ 배우자가 없는 여성근로자로서 기본공제대상 부양가족이 있는 세대주, 또는 배우자가 있는 여성근로자로 근로소득금액 3천만원 이하
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- 항목 4 -->
-            <div class="accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden">
-              <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
-                <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">4. 기간제·휴직자·중도정산 안내</span>
-                <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="accordion-content px-4">
-                <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F] space-y-2">
-                  <p>
-                    • 임용 전 다른 학교 기간제 경력이 있을 시 <strong>중도정산원천징수영수증, 연도별급여지급현황</strong> 등 자료 필요 (<span class="text-[#2C2C2C] font-medium">NEIS 종전근무지자료등록</span>에 소득 입력 확인)
-                  </p>
-                  <p>
-                    • 기간제교원 및 휴직자도 기간 내 제출
-                  </p>
-                </div>
-              </div>
-            </div>
+            <!-- JS로 동적 렌더링 -->
           </div>
         </div>
 
@@ -777,6 +708,9 @@
               </div>
               <span class="text-[#84817B] text-xs">&nearr;</span>
             </button>
+
+            <!-- 담당자 추가 자료 링크 (JS 동적 렌더링) -->
+            <div id="step5-extra-links" class="space-y-2.5 hidden"></div>
           </div>
 
           <!-- 국세청 126 전화연결 카드 -->
@@ -891,7 +825,7 @@
             </div>
           </div>
 
-          <!-- 2. 외부 링크 4종 -->
+          <!-- 2. 외부 링크 (기본 4종 + 추가 링크) -->
           <div class="space-y-3">
             <div class="border-b border-[#E6E2DA] pb-1.5">
               <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] m-0">
@@ -903,11 +837,17 @@
             </div>
             <div>
               <label for="cfg-link-guide" class="cfg-label">① 연말정산 안내문 PDF 링크</label>
-              <input type="url" id="cfg-link-guide" class="cfg-input" placeholder="https://... (비우면 자동 숨김)" />
+              <div class="flex items-center gap-1.5">
+                <input type="url" id="cfg-link-guide" class="cfg-input flex-1" placeholder="https://... (비우면 자동 숨김)" />
+                <button type="button" data-clear-input="cfg-link-guide" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#84817B] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
+              </div>
             </div>
             <div>
               <label for="cfg-link-sheet" class="cfg-label">② 방문일 취합시트 (구글시트) 링크</label>
-              <input type="url" id="cfg-link-sheet" class="cfg-input" placeholder="https://docs.google.com/spreadsheets/..." />
+              <div class="flex items-center gap-1.5">
+                <input type="url" id="cfg-link-sheet" class="cfg-input flex-1" placeholder="https://docs.google.com/spreadsheets/..." />
+                <button type="button" data-clear-input="cfg-link-sheet" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#84817B] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
+              </div>
               <div class="mt-2 pl-2 border-l-2 border-[#D2E4F1]">
                 <label for="cfg-sheet-alt" class="text-[11px] font-semibold text-[#57544F] block mb-1">
                   ↳ 취합시트 미사용 시 대체 안내 문구 (선택)
@@ -920,11 +860,30 @@
             </div>
             <div>
               <label for="cfg-link-checklist" class="cfg-label">③ 연말정산 자가 체크리스트 링크</label>
-              <input type="url" id="cfg-link-checklist" class="cfg-input" placeholder="https://... (비우면 자동 숨김)" />
+              <div class="flex items-center gap-1.5">
+                <input type="url" id="cfg-link-checklist" class="cfg-input flex-1" placeholder="https://... (비우면 자동 숨김)" />
+                <button type="button" data-clear-input="cfg-link-checklist" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#84817B] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
+              </div>
             </div>
             <div>
               <label for="cfg-link-booklet" class="cfg-label">④ 2026년 연말정산 신고안내 책자 PDF 링크</label>
-              <input type="url" id="cfg-link-booklet" class="cfg-input" placeholder="https://... (비우면 자동 숨김)" />
+              <div class="flex items-center gap-1.5">
+                <input type="url" id="cfg-link-booklet" class="cfg-input flex-1" placeholder="https://... (비우면 자동 숨김)" />
+                <button type="button" data-clear-input="cfg-link-booklet" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#84817B] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
+              </div>
+            </div>
+
+            <!-- 추가 자료 링크 -->
+            <div class="pt-2 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11.5px] font-semibold text-[#57544F]">추가 자료 링크 (Step 5에 표시)</span>
+                <button type="button" id="btn-add-extra-link" class="text-[11.5px] font-semibold text-[#4A7A9E] bg-[#EBF4FA] hover:bg-[#DCEBF6] border border-[#D2E4F1] rounded-lg px-2.5 py-1 cursor-pointer transition">
+                  + 링크 추가
+                </button>
+              </div>
+              <div id="cfg-extra-links-rows" class="space-y-2.5">
+                <!-- JS로 동적 렌더링 -->
+              </div>
             </div>
           </div>
 
@@ -943,10 +902,25 @@
             </div>
           </div>
 
-          <!-- 4. 제출 서류 체크리스트 편집 (Step 4) -->
+          <!-- 4. 나이스(NEIS) 사전 확인 편집 (Step 3) -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-[#E6E2DA] pb-1.5">
+              <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] m-0">
+                4. 나이스(NEIS) 사전 확인 (Step 3)
+              </p>
+              <button type="button" id="btn-add-neis" class="text-[11.5px] font-semibold text-[#4A7A9E] bg-[#EBF4FA] hover:bg-[#DCEBF6] border border-[#D2E4F1] rounded-lg px-2.5 py-1 cursor-pointer transition">
+                + 항목 추가
+              </button>
+            </div>
+            <div id="cfg-neis-rows" class="space-y-2.5">
+              <!-- JS로 동적 렌더링 -->
+            </div>
+          </div>
+
+          <!-- 5. 제출 서류 체크리스트 편집 (Step 4) -->
           <div class="space-y-3">
             <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] border-b border-[#E6E2DA] pb-1.5 m-0">
-              4. 제출 서류 체크리스트 (Step 4)
+              5. 제출 서류 체크리스트 (Step 4)
             </p>
 
             <!-- 필수 서류 -->
@@ -1065,6 +1039,29 @@
         "기부금공제신고서 출력본 (나이스 출력 후 서명)",
         "월세액 / 거주자간 주택임차 차입원리금 상환액 소득공제신고서 (나이스 출력 후 서명)",
         "기타 추가 증빙서류 (안경 구입비, 난임시술비 등)"
+      ],
+      extraLinks: [],
+      neisItems: [
+        {
+          title: "1. 주소지 확인",
+          path: "NEIS > 나의메뉴 > 인사기록 > 기본사항 > 사용자 정보수정 > 주소지 확인",
+          note: ""
+        },
+        {
+          title: "2. 세대주 / 세대원 선택",
+          path: "NEIS > 나의메뉴 > 연말정산 > 정산공제자료등록 > 세대주, 세대원 선택",
+          note: ""
+        },
+        {
+          title: "3. 부녀자 공제 체크 유무",
+          path: "NEIS > 나의메뉴 > 연말정산 > 인적공제 > 부녀자 체크 유무 확인",
+          note: "※ 배우자가 없는 여성근로자로서 기본공제대상 부양가족이 있는 세대주, 또는 배우자가 있는 여성근로자로 근로소득금액 3천만원 이하"
+        },
+        {
+          title: "4. 기간제·휴직자·중도정산 안내",
+          path: "",
+          note: "• 임용 전 다른 학교 기간제 경력이 있을 시 중도정산원천징수영수증, 연도별급여지급현황 등 자료 필요 (NEIS 종전근무지자료등록에 소득 입력 확인)\n• 기간제교원 및 휴직자도 기간 내 제출"
+        }
       ]
     };
 
@@ -1076,6 +1073,8 @@
     let draftSchedule = [];
     let draftReqDocs = [];
     let draftOptDocs = [];
+    let draftExtraLinks = [];
+    let draftNeisItems = [];
 
     const STORAGE_KEY = 'tax_guide_2026_checklist_v4';
     let toastTimer = null;
@@ -1147,6 +1146,14 @@
         diff.o = cfg.optionalDocs;
       }
 
+      if (Array.isArray(cfg.extraLinks) && cfg.extraLinks.length > 0) {
+        diff.x = cfg.extraLinks.map((item) => [item.title || '', item.desc || '', item.url || '']);
+      }
+
+      if (JSON.stringify(cfg.neisItems) !== JSON.stringify(DEFAULT_CONFIG.neisItems)) {
+        diff.e = (cfg.neisItems || []).map((item) => [item.title || '', item.path || '', item.note || '']);
+      }
+
       // 기본값과 완전히 동일하면 해시 없이 깔끔한 기본 주소 반환
       if (Object.keys(diff).length === 0) return '';
 
@@ -1205,6 +1212,28 @@
 
         if (Array.isArray(parsed.o)) {
           merged.optionalDocs = parsed.o.map((txt) => String(txt)).filter((txt) => txt.trim() !== '');
+        }
+
+        if (Array.isArray(parsed.x)) {
+          merged.extraLinks = parsed.x
+            .filter((arr) => Array.isArray(arr))
+            .map((arr) => ({
+              title: arr[0] ? String(arr[0]).trim() : '',
+              desc: arr[1] ? String(arr[1]).trim() : '',
+              url: arr[2] ? normalizeSafeUrl(arr[2]) : ''
+            }))
+            .filter((item) => item.title || item.url);
+        }
+
+        if (Array.isArray(parsed.e)) {
+          merged.neisItems = parsed.e
+            .filter((arr) => Array.isArray(arr))
+            .map((arr) => ({
+              title: arr[0] ? String(arr[0]).trim() : '',
+              path: arr[1] ? String(arr[1]).trim() : '',
+              note: arr[2] ? String(arr[2]).trim() : ''
+            }))
+            .filter((item) => item.title || item.path || item.note);
         }
 
         return merged;
@@ -1367,7 +1396,8 @@
       if (btnChecklist) btnChecklist.classList.toggle('hidden', !showChecklist);
       if (btnBooklet) btnBooklet.classList.toggle('hidden', !showBooklet);
 
-      const allHidden = !showGuide && !showChecklist && !showBooklet;
+      const extraList = (activeConfig.extraLinks || []).filter((item) => !hideEmpty || isValidLink(item.url));
+      const allHidden = !showGuide && !showChecklist && !showBooklet && extraList.length === 0;
       if (linksGroup) linksGroup.classList.toggle('hidden', allHidden);
       if (guideText) {
         guideText.textContent = allHidden
@@ -1424,11 +1454,104 @@
       }
       renderTimeline();
 
+      // 3-2. Step 3 나이스(NEIS) 아코디언 동적 렌더링
+      renderNeisAccordion();
+
       // 4. Step 4 체크리스트 동적 렌더링
       renderChecklists();
 
-      // 5. 빈 링크 자동 숨김 & 대체 안내 문구 반영
+      // 5. Step 5 추가 자료 링크 & 빈 링크 자동 숨김 반영
+      renderExtraLinks();
       renderOptionalLinkVisibility();
+    }
+
+    function renderNeisAccordion() {
+      const container = document.getElementById('neis-accordion-group');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const items = activeConfig.neisItems || [];
+      items.forEach((item) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'accordion-item rounded-xl bg-white border border-[#E6E2DA] overflow-hidden';
+
+        let bodyHtml = '';
+        const hasPath = Boolean((item.path || '').trim());
+        const hasNote = Boolean((item.note || '').trim());
+
+        if (hasPath) {
+          bodyHtml += `<span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />${formatMultilineSafe(item.path)}`;
+          if (hasNote) {
+            bodyHtml += `<p class="mt-2 p-2.5 rounded-lg bg-[#FAF9F6] text-[11.5px] text-[#6E6B66]">${formatMultilineSafe(item.note)}</p>`;
+          }
+        } else if (hasNote) {
+          bodyHtml += `<div class="space-y-2">${formatMultilineSafe(item.note)}</div>`;
+        }
+
+        wrapper.innerHTML = `
+          <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
+            <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">${formatMultilineSafe(item.title || '확인 항목')}</span>
+            <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content px-4">
+            <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F]">
+              ${bodyHtml}
+            </div>
+          </div>
+        `;
+
+        const trigger = wrapper.querySelector('.accordion-trigger');
+        trigger.addEventListener('click', () => window.toggleAccordionItem(wrapper));
+        container.appendChild(wrapper);
+      });
+    }
+
+    function renderExtraLinks() {
+      const container = document.getElementById('step5-extra-links');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const hideEmpty = shouldHideEmptyLinks();
+      const items = (activeConfig.extraLinks || []).filter((item) => !hideEmpty || isValidLink(item.url));
+
+      if (items.length === 0) {
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      items.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5 flex items-center justify-between hover:border-[#B8C7D4] cursor-pointer transition text-left';
+        const title = item.title || '추가 자료';
+        const desc = item.desc || '관련 자료 보기';
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#EBF4FA] text-[#6A99BC] flex items-center justify-center shrink-0 text-sm">
+              📎
+            </span>
+            <div>
+              <p class="text-[13px] font-medium text-[#2C2C2C]">${formatMultilineSafe(title)}</p>
+              <p class="text-[11px] text-[#84817B]">${formatMultilineSafe(desc)}</p>
+            </div>
+          </div>
+          <span class="text-[#84817B] text-xs">&nearr;</span>
+        `;
+        btn.addEventListener('click', () => {
+          const safeUrl = normalizeSafeUrl(item.url);
+          if (safeUrl) {
+            window.open(safeUrl, '_blank', 'noopener,noreferrer');
+          } else if (shouldHideEmptyLinks()) {
+            showToast(`[${title}] 링크가 등록되지 않았습니다.\n학교 담당자에게 문의해 주세요.`);
+          } else {
+            showToast(`[${title}] 링크가 아직 연결되지 않았습니다.\n표지 하단 [담당자 설정]에서 주소를 입력해 주세요.`);
+          }
+        });
+        container.appendChild(btn);
+      });
     }
 
     // 1. 부드러운 교차 슬라이드 화면 이동 함수 (0: 표지, 1~5: 본문 단계, 6: 완료 화면)
@@ -1686,10 +1809,114 @@
       draftSchedule = JSON.parse(JSON.stringify(cfg.schedule));
       draftReqDocs = [...cfg.requiredDocs];
       draftOptDocs = [...cfg.optionalDocs];
+      draftExtraLinks = JSON.parse(JSON.stringify(cfg.extraLinks || []));
+      draftNeisItems = JSON.parse(JSON.stringify(cfg.neisItems || []));
 
+      renderExtraLinkInputs();
       renderScheduleInputs();
+      renderNeisInputs();
       renderDocInputs('cfg-req-docs-rows', draftReqDocs);
       renderDocInputs('cfg-opt-docs-rows', draftOptDocs);
+    }
+
+    function renderExtraLinkInputs() {
+      const container = document.getElementById('cfg-extra-links-rows');
+      if (!container) return;
+      container.innerHTML = '';
+
+      draftExtraLinks.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-white border border-[#E6E2DA] p-3 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-[#4A7A9E]">추가 링크 ${idx + 1}</span>
+            <button type="button" class="btn-del-extra text-[11px] text-[#9A968F] hover:text-[#D9534F] bg-transparent border-none cursor-pointer px-1">
+              삭제
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10.5px] text-[#84817B] block mb-1">자료 제목</label>
+              <input type="text" class="cfg-input !py-1.5 !px-2 text-[12px]" data-extra-title="${idx}" placeholder="예: 자주 묻는 질문" />
+            </div>
+            <div>
+              <label class="text-[10.5px] text-[#84817B] block mb-1">설명 (선택)</label>
+              <input type="text" class="cfg-input !py-1.5 !px-2 text-[12px]" data-extra-desc="${idx}" placeholder="예: Q&A 모음" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[10.5px] text-[#84817B] block mb-1">링크 주소 (URL)</label>
+            <input type="url" class="cfg-input !py-1.5 !px-2 text-[12px]" data-extra-url="${idx}" placeholder="https://..." />
+          </div>
+        `;
+        container.appendChild(card);
+
+        const titleInput = card.querySelector(`[data-extra-title="${idx}"]`);
+        const descInput = card.querySelector(`[data-extra-desc="${idx}"]`);
+        const urlInput = card.querySelector(`[data-extra-url="${idx}"]`);
+
+        titleInput.value = item.title || '';
+        descInput.value = item.desc || '';
+        urlInput.value = item.url || '';
+
+        titleInput.addEventListener('input', (e) => { draftExtraLinks[idx].title = e.target.value; });
+        descInput.addEventListener('input', (e) => { draftExtraLinks[idx].desc = e.target.value; });
+        urlInput.addEventListener('input', (e) => { draftExtraLinks[idx].url = e.target.value; });
+
+        card.querySelector('.btn-del-extra').addEventListener('click', () => {
+          draftExtraLinks.splice(idx, 1);
+          renderExtraLinkInputs();
+        });
+      });
+    }
+
+    function renderNeisInputs() {
+      const container = document.getElementById('cfg-neis-rows');
+      if (!container) return;
+      container.innerHTML = '';
+
+      draftNeisItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-white border border-[#E6E2DA] p-3 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-[#4A7A9E]">항목 ${idx + 1}</span>
+            <button type="button" class="btn-del-neis text-[11px] text-[#9A968F] hover:text-[#D9534F] bg-transparent border-none cursor-pointer px-1">
+              삭제
+            </button>
+          </div>
+          <div>
+            <label class="text-[10.5px] text-[#84817B] block mb-1">항목 제목</label>
+            <input type="text" class="cfg-input !py-1.5 !px-2 text-[12px]" data-neis-title="${idx}" placeholder="예: 1. 주소지 확인" />
+          </div>
+          <div>
+            <label class="text-[10.5px] text-[#84817B] block mb-1">나이스 경로 (선택)</label>
+            <input type="text" class="cfg-input !py-1.5 !px-2 text-[12px]" data-neis-path="${idx}" placeholder="예: NEIS > 나의메뉴 > 연말정산 > ..." />
+          </div>
+          <div>
+            <label class="text-[10.5px] text-[#84817B] block mb-1">상세 안내 / 참고 문구 (선택 · 줄바꿈 가능)</label>
+            <textarea rows="2" class="cfg-input !py-1.5 !px-2 text-[12px] resize-none" data-neis-note="${idx}" placeholder="추가 안내나 유의사항을 입력하세요"></textarea>
+          </div>
+        `;
+        container.appendChild(card);
+
+        const titleInput = card.querySelector(`[data-neis-title="${idx}"]`);
+        const pathInput = card.querySelector(`[data-neis-path="${idx}"]`);
+        const noteInput = card.querySelector(`[data-neis-note="${idx}"]`);
+
+        titleInput.value = item.title || '';
+        pathInput.value = item.path || '';
+        noteInput.value = item.note || '';
+
+        titleInput.addEventListener('input', (e) => { draftNeisItems[idx].title = e.target.value; });
+        pathInput.addEventListener('input', (e) => { draftNeisItems[idx].path = e.target.value; });
+        noteInput.addEventListener('input', (e) => { draftNeisItems[idx].note = e.target.value; });
+
+        card.querySelector('.btn-del-neis').addEventListener('click', () => {
+          draftNeisItems.splice(idx, 1);
+          renderNeisInputs();
+        });
+      });
     }
 
     function readSettingsForm() {
@@ -1717,7 +1944,21 @@
         },
         schedule: cleanedSchedule.length > 0 ? cleanedSchedule : JSON.parse(JSON.stringify(DEFAULT_CONFIG.schedule)),
         requiredDocs: cleanedReq.length > 0 ? cleanedReq : [...DEFAULT_CONFIG.requiredDocs],
-        optionalDocs: cleanedOpt
+        optionalDocs: cleanedOpt,
+        extraLinks: draftExtraLinks
+          .map((item) => ({
+            title: (item.title || '').trim(),
+            desc: (item.desc || '').trim(),
+            url: normalizeSafeUrl(item.url)
+          }))
+          .filter((item) => item.title || item.url),
+        neisItems: draftNeisItems
+          .map((item) => ({
+            title: (item.title || '').trim(),
+            path: (item.path || '').trim(),
+            note: (item.note || '').trim()
+          }))
+          .filter((item) => item.title || item.path || item.note)
       };
     }
 
@@ -1895,7 +2136,29 @@
         });
       });
 
+      // 담당자 설정 모달 내 기본 링크 비우기(삭제) 버튼
+      document.querySelectorAll('[data-clear-input]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-clear-input');
+          const inputEl = document.getElementById(targetId);
+          if (inputEl) {
+            inputEl.value = '';
+            inputEl.focus();
+          }
+        });
+      });
+
       // 담당자 설정 모달 내 동적 항목 추가 버튼
+      document.getElementById('btn-add-extra-link').addEventListener('click', () => {
+        draftExtraLinks.push({ title: '', desc: '', url: '' });
+        renderExtraLinkInputs();
+      });
+
+      document.getElementById('btn-add-neis').addEventListener('click', () => {
+        draftNeisItems.push({ title: '', path: '', note: '' });
+        renderNeisInputs();
+      });
+
       document.getElementById('btn-add-schedule').addEventListener('click', () => {
         draftSchedule.push({ shortLabel: '', dayLabel: '', targetText: '' });
         renderScheduleInputs();
