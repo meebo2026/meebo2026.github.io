@@ -244,7 +244,7 @@
     }
 
     .accordion-item.open .accordion-content {
-      max-height: 360px;
+      max-height: 1600px;
       opacity: 1;
     }
 
@@ -410,6 +410,18 @@
       </div>
     </header>
 
+    <!-- 구글 시트에서 내용을 불러오는 동안 / 불러오지 못했을 때 보이는 화면 -->
+    <div id="sheet-status" class="hidden" style="position:absolute;inset:0;z-index:30;background:var(--bg-paper);">
+      <div class="min-h-[100dvh] flex flex-col items-center justify-center text-center px-8">
+        <p id="sheet-status-title" class="font-serif-kr text-[17px] font-semibold text-[#2C2C2C] mb-3" role="status">안내를 불러오는 중입니다</p>
+        <p id="sheet-status-text" class="text-[13px] leading-[1.8] text-[#57544F] mb-6">잠시만 기다려 주세요.</p>
+        <button type="button" id="btn-sheet-retry" class="hidden px-6 py-3 rounded-xl btn-primary-soft font-serif-kr text-[14px] font-semibold">다시 불러오기</button>
+      </div>
+    </div>
+    <script>
+      if (/^#sheet=/.test(window.location.hash)) document.getElementById('sheet-status').classList.remove('hidden');
+    </script>
+
     <main class="stage">
       <!-- ==========================================
            0. 표지 (Cover Page)
@@ -419,7 +431,7 @@
         <div class="pt-2">
           <div class="flex items-center justify-center gap-2 text-[#B8C7D4]">
             <span class="w-10 h-[1px] bg-[#D6D2C9]"></span>
-            <span id="cover-star-trigger" class="text-[10px] cursor-default select-none">✦</span>
+            <span class="text-[10px] cursor-default select-none">✦</span>
             <span class="w-10 h-[1px] bg-[#D6D2C9]"></span>
           </div>
         </div>
@@ -427,11 +439,11 @@
         <!-- 중앙 타이틀 영역 -->
         <div class="my-auto py-8">
           <p id="cover-subtitle" class="font-serif-kr text-xs tracking-[0.14em] text-[#6E6B66] mb-3">2026학년도 교직원 안내</p>
-          <h1 class="font-serif-kr text-[26px] font-bold text-[#2C2C2C] tracking-tight mb-6">
+          <h1 id="cover-title" class="font-serif-kr text-[26px] font-bold text-[#2C2C2C] tracking-tight mb-6">
             2026 귀속 연말정산
           </h1>
           <div class="w-6 h-[1px] bg-[#C7D3DC] mx-auto mb-6"></div>
-          <p class="font-serif-kr text-[13.5px] leading-[1.95] text-[#57544F]">
+          <p id="cover-greeting" class="font-serif-kr text-[13.5px] leading-[1.95] text-[#57544F]">
             차분히 따라오시면 어렵지 않게<br />
             마치실 수 있습니다.
           </p>
@@ -451,7 +463,7 @@
           <div id="settings-trigger-wrap" class="mt-4">
             <button type="button" id="btn-open-settings" class="inline-flex items-center gap-1 text-[11.5px] text-[#9A968F] hover:text-[#4A7A9E] bg-transparent border-none py-1.5 px-2 cursor-pointer transition">
               <span>⚙</span>
-              <span class="underline underline-offset-4 decoration-[#D6D2C9]">담당자 설정 (학교별 맞춤 링크·QR 만들기)</span>
+              <span class="underline underline-offset-4 decoration-[#D6D2C9]">담당자 설정 (우리 학교 링크·QR 만들기)</span>
             </button>
           </div>
         </div>
@@ -462,12 +474,12 @@
       =========================================== -->
       <section id="step-1" class="step-view justify-between px-6 pt-5 pb-7">
         <div>
-          <h2 class="step-title mb-5">2026 귀속 연말정산 안내</h2>
+          <h2 id="step1-title" class="step-title mb-5">2026 귀속 연말정산 안내</h2>
 
           <!-- 상단 파스텔 블루 안내문 박스 -->
           <div id="step1-guide-box" class="rounded-2xl bg-[#EBF4FA] border border-[#D2E4F1] px-5 py-4 mb-4 text-center">
             <p class="font-serif-kr text-[13px] leading-[1.75] text-[#2C2C2C] mb-3.5">
-              먼저, <span class="font-semibold">2026년 귀속 연말정산 안내문</span>을<br />
+              먼저, <span id="step1-guide-name" class="font-semibold">2026년 귀속 연말정산 안내문</span>을<br />
               꼼꼼히 읽어주시기 바랍니다.
             </p>
             <button type="button" data-link-key="guidePdf" data-link-label="2026년 귀속 연말정산 안내문 PDF" class="w-full py-2.5 px-4 rounded-xl bg-white/95 hover:bg-white border border-[#C6DDF0] text-[#4A7A9E] text-[13px] font-medium flex items-center justify-center gap-1.5 cursor-pointer transition">
@@ -479,23 +491,23 @@
           <!-- 핵심 일정 요약 리스트 -->
           <div class="space-y-3">
             <!-- 제출 기간 -->
-            <div class="rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5">
+            <div id="period-box" class="rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5">
               <p class="text-[12.5px] text-[#2C2C2C] whitespace-nowrap m-0">
                 <strong class="font-serif-kr font-semibold">제출 기간</strong> : <span id="display-period-text">2027.01.19(화) ~ 01.22(금)</span>
               </p>
             </div>
 
             <!-- 간소화 서비스 -->
-            <div class="rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5">
+            <div id="simple-box" class="rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[12.5px] text-[#2C2C2C] whitespace-nowrap">
-                  <strong class="font-serif-kr font-semibold">간소화 오픈</strong> : 2027.01.15(금)
+                  <strong class="font-serif-kr font-semibold">간소화 오픈</strong> : <span id="simple-open-text">2027.01.15(금)</span>
                 </span>
                 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer" class="text-[11.5px] text-[#4A7A9E] font-medium underline underline-offset-4 whitespace-nowrap">
                   [홈택스 바로가기 &nearr;]
                 </a>
               </div>
-              <p class="mt-1.5 text-[11.5px] text-[#6E6B66]">
+              <p id="simple-note-text" class="mt-1.5 text-[11.5px] text-[#6E6B66]">
                 초기 오류가 잦으니 <strong>1월 18일 이후 이용 권장</strong>
               </p>
             </div>
@@ -631,7 +643,7 @@
           </p>
 
           <!-- 전 직원 필수 제출 (JS 동적 렌더링) -->
-          <div class="mb-4">
+          <div id="required-docs-section" class="mb-4">
             <p id="required-docs-title" class="font-serif-kr text-[12px] font-semibold text-[#4A7A9E] mb-2">전 직원 필수 제출 (3종)</p>
             <div id="required-docs-list" class="rounded-xl bg-white border border-[#E6E2DA] divide-y divide-[#F0EDE6]">
               <!-- JS로 동적 렌더링 -->
@@ -753,7 +765,7 @@
           </div>
 
           <h2 class="font-serif-kr text-[19px] font-semibold leading-[1.65] text-[#2C2C2C]">
-            2026 귀속 연말정산 안내를<br />
+            <span id="end-title">2026 귀속 연말정산 안내</span>를<br />
             모두 확인하셨습니다.
           </h2>
         </div>
@@ -778,7 +790,7 @@
               담당자 맞춤 설정 및 공유
             </h3>
             <p class="text-[11px] text-[#84817B] mt-0.5 m-0">
-              서버 없이 우리 학교 전용 링크와 QR 코드를 만들 수 있습니다.
+              구글 시트와 연결하면 나중에 내용을 고쳐도 링크가 바뀌지 않습니다.
             </p>
           </div>
           <button type="button" id="btn-close-settings" class="w-8 h-8 rounded-full bg-[#F5F3EE] hover:bg-[#EAE6DD] text-[#57544F] flex items-center justify-center border-none cursor-pointer transition" aria-label="닫기">
@@ -793,6 +805,34 @@
             <strong>💡 공유 전 참고:</strong> 현재 내 컴퓨터 파일(<code>file://</code>)로 열려 있습니다. 다른 교직원에게 링크나 QR을 공유하려면 이 HTML 파일을 <strong>Cloudflare Pages</strong>나 <strong>Netlify Drop</strong> 등에 한 번만 올려주세요. 한 번 올려두면 타 학교 담당자분들도 호스팅 없이 바로 사용하실 수 있습니다.
           </div>
 
+          <!-- 구글 시트 연결 -->
+          <div class="space-y-3">
+            <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] border-b border-[#E6E2DA] pb-1.5 m-0">
+              구글 시트로 우리 학교 링크 만들기
+            </p>
+            <a id="link-template" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-3 rounded-xl btn-primary-soft text-center text-[12.5px] font-semibold no-underline">
+              양식 시트 복사하기 &nearr;
+            </a>
+            <ol class="text-[12px] leading-[1.75] text-[#57544F] m-0 pl-5 list-decimal">
+              <li>양식 시트의 <strong>사본</strong>을 만들어 우리 학교 내용으로 고칩니다.</li>
+              <li>시트 오른쪽 위 <strong>공유</strong>에서 “링크가 있는 모든 사용자 · 뷰어”로 바꿉니다.</li>
+              <li>시트를 연 화면의 주소를 복사해 아래 칸에 붙여넣습니다.</li>
+            </ol>
+            <div>
+              <label for="cfg-sheet-url" class="cfg-label">내 구글 시트 주소</label>
+              <input type="url" id="cfg-sheet-url" class="cfg-input" placeholder="https://docs.google.com/spreadsheets/d/..." autocomplete="off" />
+            </div>
+            <button type="button" id="btn-connect-sheet" class="w-full py-3 rounded-xl btn-solid-calm font-serif-kr text-[13.5px] font-semibold">
+              확인하고 링크 만들기
+            </button>
+            <p id="sheet-connect-msg" class="hidden rounded-xl border px-3.5 py-3 text-[12px] leading-[1.7] m-0" role="status"></p>
+          </div>
+
+          <div id="share-slot-sheet"></div>
+
+          <details id="manual-settings" class="rounded-xl border border-[#E6E2DA] bg-[#F5F3EE]">
+          <summary class="px-3.5 py-3 text-[12px] font-medium text-[#6E6B66] cursor-pointer">시트 없이 직접 입력해서 만들기 (고치면 링크가 바뀝니다)</summary>
+          <div class="p-3.5 pt-1 space-y-5 bg-[#FAF9F6] rounded-b-xl">
           <!-- 1. 기본 정보 -->
           <div class="space-y-3">
             <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] border-b border-[#E6E2DA] pb-1.5 m-0">
@@ -960,6 +1000,10 @@
             </button>
           </div>
 
+          <div id="share-slot-manual"></div>
+          </div>
+          </details>
+
           <!-- 공유 결과 영역 (생성 후 표시) -->
           <div id="share-result-box" class="hidden rounded-2xl bg-[#EBF4FA] border border-[#D2E4F1] p-4 space-y-3.5">
             <div class="text-center">
@@ -1010,7 +1054,15 @@
      * 기본값과 동일한 항목은 공유 URL에 포함하지 않아 QR 코드를 최대한 단순하게 유지합니다.
      * =========================================================================
      */
+    // 양식 시트의 "사본 만들기" 주소입니다. 넣어두면 담당자 설정 창에 [양식 시트 복사하기] 버튼이 나타납니다.
+    // 예: https://docs.google.com/spreadsheets/d/시트아이디/copy
+    const TEMPLATE_SHEET_URL = "";
+
     const DEFAULT_CONFIG = {
+      coverTitle: "2026 귀속 연말정산",
+      coverGreeting: "차분히 따라오시면 어렵지 않게\n마치실 수 있습니다.",
+      simpleOpen: "2027.01.15(금)",
+      simpleNote: "초기 오류가 잦으니 1월 18일 이후 이용 권장",
       coverSubtitle: "2026학년도 교직원 안내",
       coverNote: "· 기간 내 연말정산을 하지 못하시거나, 공제누락 등으로 연말정산 수정신고 발생하시는 분은 5월 종합소득세 신고 시 개인적으로 연말정산 실시하셔야 합니다.\n(교육청 통합급여로 기간 내 미제출시 추가 연말정산 불가)\n\n· 입력 및 제출자료에 대한 책임은 본인에게 있습니다.\n연말정산 관련 자료를 신중히 작성해 주시기 바랍니다.\n\n· 학교 홈페이지 공지사항에 동일내용 탑재예정입니다.",
       periodText: "2027.01.19(화) ~ 01.22(금)",
@@ -1084,8 +1136,6 @@
     let isQRReady = false;
     let isDeployedMode = false;
     let isPreviewDeployed = false;
-    let starTapCount = 0;
-    let starTapTimer = null;
 
     // 안전한 URL 정규화 및 유효성 판별
     function normalizeSafeUrl(url) {
@@ -1243,6 +1293,237 @@
     }
 
     // -------------------------------------------------------------------------
+    // [구글 시트 연결] 링크 뒤의 #sheet=시트아이디 를 보고 그 시트의 내용을 읽어옵니다.
+    // 시트의 탭 이름과 첫 줄(제목 줄)은 아래와 같아야 합니다.
+    // -------------------------------------------------------------------------
+    const SHEET_TABS = {
+      '기본정보': ['항목', '내용'],
+      '일정': ['날짜', '제출 대상'],
+      '나이스': ['항목 제목', '경로', '안내 문구'],
+      '서류': ['구분', '서류 이름'],
+      '자료링크': ['위치', '제목', '설명', '링크 주소']
+    };
+    let sheetLoadToken = 0;
+    let jsonpCount = 0;
+
+    function sheetIdFromHash(hash) {
+      const m = String(hash || '').match(/^#sheet=([A-Za-z0-9_-]{20,})/);
+      return m ? m[1] : '';
+    }
+
+    function sheetError(kind, detail) {
+      const err = new Error(kind);
+      err.kind = kind;
+      err.detail = detail || '';
+      return err;
+    }
+
+    // 1차: 로그인 정보 없이 읽기 (성공하면 누구나 볼 수 있는 시트라는 뜻)
+    async function fetchTabAnonymous(url) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 10000);
+      try {
+        const res = await fetch(url + '&tqx=out:json', { credentials: 'omit', signal: ctrl.signal });
+        const text = await res.text();
+        return JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // 2차: 1차가 막힌 환경에서 구글이 제공하는 다른 방식으로 읽기
+    function fetchTabByScript(url) {
+      return new Promise((resolve, reject) => {
+        jsonpCount += 1;
+        const name = `__sheetCb${jsonpCount}`;
+        const script = document.createElement('script');
+        const done = (fn, value) => {
+          clearTimeout(timer);
+          script.remove();
+          window[name] = () => {};
+          fn(value);
+        };
+        const timer = setTimeout(() => done(reject, sheetError('load')), 10000);
+        window[name] = (data) => done(resolve, data);
+        script.onerror = () => done(reject, sheetError('load'));
+        script.src = `${url}&tqx=out:json;responseHandler:${name}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function readSheetTab(id, tab) {
+      const url = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?sheet=${encodeURIComponent(tab)}&headers=1&_=${Date.now()}`;
+      let data;
+      let anonymous = true;
+      try {
+        data = await fetchTabAnonymous(url);
+      } catch (e) {
+        anonymous = false;
+        data = await fetchTabByScript(url);
+      }
+      if (!data || data.status === 'error' || !data.table) throw sheetError('load');
+
+      const squash = (s) => String(s || '').replace(/\s+/g, '');
+      const labels = data.table.cols.map((c) => squash(c.label));
+      // 탭 이름이 바뀌면 구글은 첫 번째 탭을 대신 보내므로 제목 줄을 확인합니다.
+      const at = SHEET_TABS[tab].map((h) => labels.indexOf(squash(h)));
+      if (at.some((i) => i < 0)) throw sheetError('tab', tab);
+
+      const rows = (data.table.rows || []).map((row) => at.map((i) => {
+        const cell = row.c && row.c[i];
+        const value = cell ? (cell.f != null ? cell.f : cell.v) : '';
+        return String(value == null ? '' : value).trim();
+      })).filter((row) => row.some(Boolean));
+      return { rows, anonymous };
+    }
+
+    // "1월 19일 (화)" → "1.19" (타임라인에 쓰는 짧은 날짜)
+    function shortDate(text) {
+      const m = text.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/) || text.match(/(?:\d{4}\s*[.\-\/]\s*)?(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
+      return m ? `${Number(m[1])}.${Number(m[2])}` : text.slice(0, 6);
+    }
+
+    async function loadConfigFromSheet(id) {
+      const names = Object.keys(SHEET_TABS);
+      const results = await Promise.all(names.map((n) => readSheetTab(id, n)));
+      const tab = {};
+      names.forEach((n, i) => { tab[n] = results[i].rows; });
+
+      const basic = {};
+      tab['기본정보'].forEach(([key, value]) => { basic[key.replace(/\s+/g, '')] = value; });
+      const get = (key) => basic[key.replace(/\s+/g, '')] || '';
+
+      const cfg = {
+        fromSheet: true,
+        coverSubtitle: get('표지 상단 문구'),
+        coverTitle: get('표지 제목'),
+        coverGreeting: get('표지 인사말'),
+        coverNote: get('표지 안내 상자'),
+        periodText: get('제출 기간'),
+        timeText: get('제출 시간'),
+        lunchText: get('점심시간 안내'),
+        simpleOpen: get('간소화 오픈일'),
+        simpleNote: get('간소화 안내'),
+        sheetAltText: get('방문일 변경 안내'),
+        links: { guidePdf: '#', scheduleSheet: '#', checklist: '#', bookletPdf: '#' },
+        linkTexts: {},
+        extraLinks: [],
+        schedule: tab['일정'].map(([day, target]) => ({ shortLabel: shortDate(day), dayLabel: day || '제출일', targetText: target })),
+        neisItems: tab['나이스'].map(([title, path, note]) => ({ title, path, note })),
+        requiredDocs: tab['서류'].filter(([kind, name]) => name && kind.startsWith('필수')).map((r) => r[1]),
+        optionalDocs: tab['서류'].filter(([kind, name]) => name && !kind.startsWith('필수')).map((r) => r[1])
+      };
+
+      const places = { '안내문PDF': 'guidePdf', '방문일취합시트': 'scheduleSheet', '자가체크리스트': 'checklist', '신고안내책자': 'bookletPdf' };
+      tab['자료링크'].forEach(([place, title, desc, link]) => {
+        const key = places[place.replace(/\s+/g, '')];
+        const url = normalizeSafeUrl(link);
+        if (key) {
+          cfg.links[key] = url || '#';
+          cfg.linkTexts[key] = [title, desc];
+        } else if (url) {
+          cfg.extraLinks.push({ title, desc, url });
+        }
+      });
+      return { cfg, anonymous: results.every((r) => r.anonymous) };
+    }
+
+    function showSheetStatus(title, text, canRetry) {
+      document.getElementById('sheet-status').classList.remove('hidden');
+      document.getElementById('sheet-status-title').textContent = title;
+      document.getElementById('sheet-status-text').innerHTML = formatMultilineSafe(text);
+      document.getElementById('btn-sheet-retry').classList.toggle('hidden', !canRetry);
+    }
+
+    function hideSheetStatus() {
+      document.getElementById('sheet-status').classList.add('hidden');
+    }
+
+    // 교직원이 링크를 열었을 때
+    async function openFromSheet(id) {
+      sheetLoadToken += 1;
+      const token = sheetLoadToken;
+      isDeployedMode = true;
+      isPreviewDeployed = false;
+      document.getElementById('settings-trigger-wrap')?.classList.add('hidden');
+      showSheetStatus('안내를 불러오는 중입니다', '잠시만 기다려 주세요.', false);
+      try {
+        const { cfg } = await loadConfigFromSheet(id);
+        if (token !== sheetLoadToken) return;
+        applyConfigToUI(cfg, false);
+        hideSheetStatus();
+      } catch (e) {
+        if (token !== sheetLoadToken) return;
+        showSheetStatus('안내를 불러오지 못했습니다', '인터넷 연결을 확인한 뒤 다시 눌러주세요.\n계속 열리지 않으면 학교 담당자에게 알려주세요.', true);
+      }
+    }
+
+    // 담당자 설정 창에서 [확인하고 링크 만들기]를 눌렀을 때
+    function showConnectMessage(text, ok) {
+      const el = document.getElementById('sheet-connect-msg');
+      el.innerHTML = formatMultilineSafe(text);
+      el.classList.remove('hidden');
+      el.style.background = ok ? '#EBF4FA' : '#FFF9EB';
+      el.style.borderColor = ok ? '#D2E4F1' : '#F0DFB4';
+      el.style.color = ok ? '#2F5F82' : '#7A5E21';
+    }
+
+    function showShareResult(url, slotId, isDefault) {
+      const box = document.getElementById('share-result-box');
+      document.getElementById(slotId).appendChild(box);
+      document.getElementById('generated-url-output').value = url;
+      box.classList.remove('hidden');
+      document.getElementById('default-url-notice')?.classList.toggle('hidden', !isDefault);
+      renderQRCodeToCanvas(url);
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    async function connectSheet() {
+      const btn = document.getElementById('btn-connect-sheet');
+      const raw = document.getElementById('cfg-sheet-url').value.trim();
+      document.getElementById('share-result-box').classList.add('hidden');
+
+      const m = raw.match(/\/spreadsheets\/(?:u\/\d+\/)?d\/(?!e\/)([A-Za-z0-9_-]{20,})/);
+      if (!m) {
+        showConnectMessage('구글 시트 주소가 아닌 것 같아요.\n시트를 연 상태에서 인터넷 창 맨 위 주소를 전부 복사해 붙여넣어 주세요.', false);
+        return;
+      }
+      if (/rtpof=true/.test(raw)) {
+        showConnectMessage('아직 엑셀 파일 상태예요.\n시트에서 [파일] → [Google Sheets로 저장]을 누른 뒤, 새로 열린 시트의 주소를 넣어주세요.', false);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '시트를 확인하는 중…';
+      try {
+        const { cfg, anonymous } = await loadConfigFromSheet(m[1]);
+        sheetLoadToken += 1;
+        hideSheetStatus();
+        applyConfigToUI(cfg, true);
+        const hash = '#sheet=' + m[1];
+        try {
+          window.history.replaceState(null, '', hash);
+        } catch (e) {
+          // 일부 환경 예외 무시
+        }
+        const docs = cfg.requiredDocs.length + cfg.optionalDocs.length;
+        const summary = `${cfg.coverSubtitle || cfg.coverTitle || '제목 없음'}\n일정 ${cfg.schedule.length}일 · 나이스 ${cfg.neisItems.length}개 · 서류 ${docs}종을 읽었어요.`;
+        showConnectMessage(anonymous
+          ? `연결됐어요! ${summary}\n이제 시트를 고치면 이 링크의 내용도 함께 바뀝니다.`
+          : `${summary}\n다만 다른 사람에게도 보이는지는 확인하지 못했어요. 시트가 “링크가 있는 모든 사용자 · 뷰어”로 공유됐는지 보고, 아래 링크를 시크릿 창에서 한 번 열어봐 주세요.`, anonymous);
+        showShareResult(window.location.href.split('#')[0] + hash, 'share-slot-sheet', false);
+      } catch (e) {
+        showConnectMessage(e.kind === 'tab'
+          ? `시트에서 “${e.detail}” 탭을 찾지 못했어요.\n탭 이름이나 맨 윗줄 제목이 바뀌지 않았는지 확인해 주세요. 양식 그대로 “${e.detail}”이어야 합니다.`
+          : '시트를 읽지 못했어요.\n시트 오른쪽 위 [공유] → 일반 액세스를 “링크가 있는 모든 사용자 · 뷰어”로 바꾼 뒤 다시 눌러주세요.', false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '확인하고 링크 만들기';
+      }
+    }
+
+
+    // -------------------------------------------------------------------------
     // [설정값을 화면 UI에 반영]
     // -------------------------------------------------------------------------
     function renderTimeline() {
@@ -1253,6 +1534,12 @@
 
       const list = activeConfig.schedule;
       if (currentScheduleIdx >= list.length) currentScheduleIdx = 0;
+      document.getElementById('schedule-detail-card').classList.toggle('hidden', list.length === 0);
+      if (list.length === 0) {
+        wrapper.classList.add('hidden');
+        if (guideText) guideText.textContent = '제출 일정이 아직 등록되지 않았습니다.';
+        return;
+      }
 
       // 1일만 있는 경우 타임라인 숨김
       if (list.length <= 1) {
@@ -1293,6 +1580,7 @@
       if (reqTitle) {
         reqTitle.textContent = `전 직원 필수 제출 (${activeConfig.requiredDocs.length}종)`;
       }
+      document.getElementById('required-docs-section').classList.toggle('hidden', activeConfig.requiredDocs.length === 0);
 
       const buildItemEl = (text, docId, isRequired) => {
         const div = document.createElement('div');
@@ -1313,7 +1601,7 @@
 
       reqContainer.innerHTML = '';
       activeConfig.requiredDocs.forEach((text, i) => {
-        reqContainer.appendChild(buildItemEl(text, `req_${i}_${text.slice(0, 12)}`, true));
+        reqContainer.appendChild(buildItemEl(text, activeConfig.fromSheet ? `req_${text}` : `req_${i}_${text.slice(0, 12)}`, true));
       });
 
       optContainer.innerHTML = '';
@@ -1322,7 +1610,7 @@
       } else {
         optSection?.classList.remove('hidden');
         activeConfig.optionalDocs.forEach((text, i) => {
-          optContainer.appendChild(buildItemEl(text, `opt_${i}_${text.slice(0, 12)}`, false));
+          optContainer.appendChild(buildItemEl(text, activeConfig.fromSheet ? `opt_${text}` : `opt_${i}_${text.slice(0, 12)}`, false));
         });
       }
 
@@ -1406,7 +1694,19 @@
       }
     }
 
+    function setTextOrHide(textId, value, boxId) {
+      const el = document.getElementById(textId);
+      const box = document.getElementById(boxId || textId);
+      const text = String(value || '').trim();
+      if (el) el.innerHTML = formatMultilineSafe(text);
+      if (box) box.classList.toggle('hidden', !text);
+    }
+
     function applyConfigToUI(cfg, previewDeployed) {
+      // 직접 입력 방식(기존 링크)에는 없는 항목은 기본값으로 채웁니다.
+      ['coverTitle', 'coverGreeting', 'simpleOpen', 'simpleNote'].forEach((k) => {
+        if (typeof cfg[k] !== 'string') cfg[k] = DEFAULT_CONFIG[k];
+      });
       activeConfig = cfg;
       CONFIG_LINKS = activeConfig.links;
       if (typeof previewDeployed === 'boolean') {
@@ -1415,11 +1715,20 @@
 
       // 1. 표지 부제 및 브라우저 제목
       const coverSub = document.getElementById('cover-subtitle');
-      const subtitleText = (activeConfig.coverSubtitle || DEFAULT_CONFIG.coverSubtitle).trim();
+      const subtitleText = (activeConfig.coverSubtitle || (activeConfig.fromSheet ? '' : DEFAULT_CONFIG.coverSubtitle)).trim();
+      const mainTitle = (activeConfig.coverTitle || '연말정산').trim();
+      document.getElementById('cover-title').innerHTML = formatMultilineSafe(mainTitle);
+      const guideTitle = `${mainTitle.replace(/\s*\n\s*/g, ' ')} 안내`;
+      document.getElementById('step1-title').textContent = guideTitle;
+      document.getElementById('end-title').textContent = guideTitle;
+      document.getElementById('step1-guide-name').textContent = `${guideTitle}문`;
+      setTextOrHide('cover-greeting', activeConfig.coverGreeting);
+      setTextOrHide('simple-open-text', activeConfig.simpleOpen, 'simple-box');
+      setTextOrHide('simple-note-text', activeConfig.simpleNote);
       if (coverSub) coverSub.textContent = subtitleText;
-      document.title = subtitleText === DEFAULT_CONFIG.coverSubtitle
-        ? '2026 귀속 연말정산 안내'
-        : `${subtitleText} - 2026 귀속 연말정산`;
+      document.title = !subtitleText || subtitleText === DEFAULT_CONFIG.coverSubtitle
+        ? guideTitle
+        : `${subtitleText} - ${guideTitle}`;
 
       // 1-2. 표지 하단 교직원 안내 문구 (비워두면 숨김)
       const coverNoteBox = document.getElementById('cover-note-box');
@@ -1444,7 +1753,8 @@
       // 2. Step 1 전체 제출 기간
       const periodEl = document.getElementById('display-period-text');
       if (periodEl) {
-        periodEl.textContent = activeConfig.periodText || DEFAULT_CONFIG.periodText;
+        periodEl.textContent = activeConfig.periodText || (activeConfig.fromSheet ? '' : DEFAULT_CONFIG.periodText);
+        document.getElementById('period-box').classList.toggle('hidden', !periodEl.textContent);
       }
 
       // 3. Step 2 제출 시간 / 점심시간 및 타임라인
@@ -1467,8 +1777,21 @@
       renderChecklists();
 
       // 5. Step 5 추가 자료 링크 & 빈 링크 자동 숨김 반영
+      renderFixedLinkTexts();
       renderExtraLinks();
       renderOptionalLinkVisibility();
+    }
+
+    // 자료 버튼의 제목·설명 (시트에서 고친 경우 반영, 비어 있으면 기본 문구)
+    function renderFixedLinkTexts() {
+      const texts = activeConfig.linkTexts || {};
+      [['step5-btn-guide', 'guidePdf'], ['step5-btn-checklist', 'checklist'], ['step5-btn-booklet', 'bookletPdf']].forEach(([id, key]) => {
+        const lines = document.querySelectorAll(`#${id} p`);
+        lines.forEach((p, i) => {
+          if (!p.dataset.base) p.dataset.base = p.textContent;
+          p.textContent = (texts[key] && texts[key][i]) || p.dataset.base;
+        });
+      });
     }
 
     function renderNeisAccordion() {
@@ -1715,7 +2038,7 @@
     function showToast(message) {
       const toast = document.getElementById('toast-box');
       if (!toast) return;
-      toast.innerHTML = message.replace(/\n/g, '<br>');
+      toast.innerHTML = formatMultilineSafe(message);
       toast.classList.remove('opacity-0');
       toast.classList.add('opacity-100');
 
@@ -2095,6 +2418,13 @@
     // [초기화 및 이벤트 바인딩]
     // -------------------------------------------------------------------------
     function syncFromUrlHash() {
+      const sheetId = sheetIdFromHash(window.location.hash);
+      if (sheetId) {
+        openFromSheet(sheetId);
+        return;
+      }
+      sheetLoadToken += 1;
+      hideSheetStatus();
       const decoded = decodeConfigFromHash(window.location.hash);
       const settingsWrap = document.getElementById('settings-trigger-wrap');
       if (decoded) {
@@ -2185,7 +2515,6 @@
       const modal = document.getElementById('settings-modal');
       const openSettingsBtn = document.getElementById('btn-open-settings');
       const closeSettingsBtn = document.getElementById('btn-close-settings');
-      const coverStarTrigger = document.getElementById('cover-star-trigger');
 
       if (window.location.protocol === 'file:') {
         document.getElementById('local-file-notice')?.classList.remove('hidden');
@@ -2193,27 +2522,13 @@
 
       const openSettingsModal = () => {
         populateSettingsForm(activeConfig);
+        const linkedId = sheetIdFromHash(window.location.hash);
+        document.getElementById('cfg-sheet-url').value = linkedId ? `https://docs.google.com/spreadsheets/d/${linkedId}/edit` : '';
+        document.getElementById('manual-settings').open = /^#cfg/.test(window.location.hash);
         modal.classList.add('open');
       };
 
       openSettingsBtn.addEventListener('click', openSettingsModal);
-
-      // 숨은 재오픈 기능: 표지 상단 ✦을 1.5초 이내 5번 연속 터치
-      if (coverStarTrigger) {
-        coverStarTrigger.addEventListener('click', () => {
-          starTapCount += 1;
-          clearTimeout(starTapTimer);
-          if (starTapCount >= 5) {
-            starTapCount = 0;
-            openSettingsModal();
-            showToast('담당자 설정 창을 열었습니다.');
-          } else {
-            starTapTimer = setTimeout(() => {
-              starTapCount = 0;
-            }, 1500);
-          }
-        });
-      }
 
       closeSettingsBtn.addEventListener('click', () => {
         modal.classList.remove('open');
@@ -2241,19 +2556,19 @@
           // 일부 iframe 환경 예외 무시
         }
 
-        const resultBox = document.getElementById('share-result-box');
-        const urlOutput = document.getElementById('generated-url-output');
-        const defaultUrlNotice = document.getElementById('default-url-notice');
-        urlOutput.value = shareUrl;
-        resultBox.classList.remove('hidden');
-        if (defaultUrlNotice) {
-          defaultUrlNotice.classList.toggle('hidden', hash !== '');
-        }
-
-        renderQRCodeToCanvas(shareUrl);
-        resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showShareResult(shareUrl, 'share-slot-manual', hash === '');
         showToast('설정이 적용되었습니다. 공유 링크와 QR 코드를 확인해 주세요.');
       });
+
+      // 구글 시트 연결 확인 후 링크·QR 생성
+      document.getElementById('btn-connect-sheet').addEventListener('click', connectSheet);
+      document.getElementById('btn-sheet-retry').addEventListener('click', syncFromUrlHash);
+      if (TEMPLATE_SHEET_URL) {
+        const tpl = document.getElementById('link-template');
+        tpl.href = TEMPLATE_SHEET_URL;
+        tpl.classList.remove('hidden');
+        tpl.classList.add('block');
+      }
 
       // 기본값 초기화
       document.getElementById('btn-reset-defaults').addEventListener('click', () => {
