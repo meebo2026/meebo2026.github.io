@@ -576,12 +576,12 @@
           <!-- 방문일 변경 안내 및 취합시트 버튼 -->
           <div id="step2-sheet-box" class="rounded-xl bg-[#F5F3EE] border border-[#E6E2DA] px-4 py-3.5">
             <div id="step2-sheet-link-content">
-              <p class="text-[12px] leading-[1.6] text-[#57544F] mb-2.5">
+              <p id="step2-sheet-link-text" class="text-[12px] leading-[1.6] text-[#57544F] mb-2.5">
                 대기시간을 줄이기 위해 임의 지정해 두었으나, <strong>방문일 취합시트</strong>에서 예상 방문자 수를 확인하신 뒤 직접 변경하실 수 있습니다.
                 <span class="block text-[11px] text-[#84817B] mt-0.5">* 모바일에서 변경 시 구글시트 앱 설치 필요</span>
               </p>
               <button type="button" data-link-key="scheduleSheet" data-link-label="연말정산 방문일 취합시트" class="w-full py-2.5 rounded-lg bg-white border border-[#D2E4F1] text-[#4A7A9E] text-[12.5px] font-medium flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#EBF4FA] transition">
-                <span>방문일 취합시트 열기</span>
+                <span id="step2-sheet-btn-text">방문일 취합시트 열기</span>
                 <span>&nearr;</span>
               </button>
             </div>
@@ -1626,6 +1626,18 @@
 
       const hasSheetLink = isValidLink(activeConfig.links.scheduleSheet);
       const altText = (activeConfig.sheetAltText || '').trim();
+
+      // 구글 시트에 적은 문구·버튼 이름이 있으면 기본 문구 대신 보여줍니다. (* 로 시작하는 줄은 작은 글씨)
+      const linkTextEl = document.getElementById('step2-sheet-link-text');
+      const linkBtnEl = document.getElementById('step2-sheet-btn-text');
+      if (!linkTextEl.dataset.base) linkTextEl.dataset.base = linkTextEl.innerHTML;
+      linkTextEl.innerHTML = activeConfig.fromSheet && altText
+        ? altText.split(/\r?\n/).map((line) => /^\s*[*＊]/.test(line)
+            ? `<span class="block text-[11px] text-[#84817B] mt-0.5">${formatMultilineSafe(line)}</span>`
+            : `<span class="block">${formatMultilineSafe(line) || '&nbsp;'}</span>`).join('')
+        : linkTextEl.dataset.base;
+      const sheetTitle = (activeConfig.linkTexts && activeConfig.linkTexts.scheduleSheet && activeConfig.linkTexts.scheduleSheet[0]) || '방문일 취합시트';
+      linkBtnEl.textContent = `${sheetTitle} 열기`;
 
       if (hasSheetLink) {
         sheetBox.classList.remove('hidden');
