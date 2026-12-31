@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2026 귀속 연말정산 안내</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,11 +19,11 @@
       --bg-outer: #EFECE6;
       --bg-paper: #FAF9F6;
       --text-main: #2C2C2C;
-      --text-sub: #6E6B66;
+      --text-sub: #5C5954;
       --blue-soft: #EBF4FA;
       --blue-border: #D2E4F1;
       --blue-accent: #6A99BC;
-      --blue-deep: #4A7A9E;
+      --blue-deep: #386789;
       --line-soft: #E6E2DA;
     }
 
@@ -96,22 +96,20 @@
     /* 모든 단계 동일한 한 줄 타이틀 스타일 */
     .step-title {
       font-family: 'Noto Serif KR', serif;
-      font-size: 19px;
+      font-size: 23px;
       font-weight: 600;
       line-height: 1.35;
       letter-spacing: -0.02em;
       color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* 상단 5단계 네비게이션 아이템 */
     .nav-tab {
       position: relative;
-      padding: 6px 2px;
-      font-size: 12px;
-      color: #9A968F;
+      padding: 9px 1px;
+      font-size: 15px;
+      letter-spacing: -0.03em;
+      color: #6E6B66;
       background: transparent;
       border: none;
       cursor: pointer;
@@ -225,7 +223,7 @@
     .timeline-label {
       margin-top: 6px;
       font-family: 'Noto Serif KR', serif;
-      font-size: 11.5px;
+      font-size: 16px;
       color: var(--text-sub);
       transition: all 0.2s ease;
     }
@@ -261,6 +259,14 @@
     .check-item.checked .check-text {
       color: #9E9B95;
       text-decoration: line-through;
+    }
+
+    /* 줄바꿈: 마지막 줄에 한두 글자만 남지 않도록 (fitLines 함수와 함께 동작) */
+    .step-view p, .step-view .check-text {
+      text-wrap: pretty;
+    }
+    .fit-balance {
+      text-wrap: balance !important;
     }
 
     /* 버튼 스타일 */
@@ -363,7 +369,7 @@
       border: 1px solid #E2DDD3;
       border-radius: 10px;
       padding: 9px 12px;
-      font-size: 12.5px;
+      font-size: 16px;
       color: var(--text-main);
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -376,7 +382,7 @@
 
     .cfg-label {
       display: block;
-      font-size: 11.5px;
+      font-size: 15px;
       font-weight: 600;
       color: #57544F;
       margin-bottom: 5px;
@@ -387,24 +393,24 @@
 
   <div class="app-shell">
     <!-- 상단 5단계 이동 바 -->
-    <header id="top-header" class="hidden pt-3 pb-2 px-5 bg-[#FAF9F6]/95 border-b border-[#ECE8DF] sticky top-0 z-20">
+    <header id="top-header" class="hidden pt-2 pb-1 px-4 bg-[#FAF9F6]/95 border-b border-[#ECE8DF] sticky top-0 z-20">
       <div class="flex items-center justify-between gap-1">
-        <nav class="flex items-center gap-2 sm:gap-3" aria-label="단계 이동 메뉴">
+        <nav class="flex flex-1 items-center justify-between gap-1" aria-label="단계 이동 메뉴">
           <button type="button" class="nav-tab" data-nav-step="1" data-go-step="1">1 안내</button>
-          <span class="text-[#DCD8CF] text-[10px] select-none">·</span>
+          <span class="hidden min-[430px]:inline text-[#DCD8CF] text-[10px] select-none">·</span>
           <button type="button" class="nav-tab" data-nav-step="2" data-go-step="2">2 일정</button>
-          <span class="text-[#DCD8CF] text-[10px] select-none">·</span>
+          <span class="hidden min-[430px]:inline text-[#DCD8CF] text-[10px] select-none">·</span>
           <button type="button" class="nav-tab" data-nav-step="3" data-go-step="3">3 나이스</button>
-          <span class="text-[#DCD8CF] text-[10px] select-none">·</span>
+          <span class="hidden min-[430px]:inline text-[#DCD8CF] text-[10px] select-none">·</span>
           <button type="button" class="nav-tab" data-nav-step="4" data-go-step="4">4 서류</button>
-          <span class="text-[#DCD8CF] text-[10px] select-none">·</span>
+          <span class="hidden min-[430px]:inline text-[#DCD8CF] text-[10px] select-none">·</span>
           <button type="button" class="nav-tab" data-nav-step="5" data-go-step="5">5 자료</button>
         </nav>
 
-        <div class="flex items-center gap-2.5 shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0 ml-1">
           <span class="w-[1px] h-3 bg-[#E0DCD3]"></span>
-          <button type="button" data-go-step="0" class="text-[11.5px] text-[#84817B] hover:text-[#2C2C2C] bg-transparent border-none p-0 cursor-pointer transition whitespace-nowrap">
-            처음으로
+          <button type="button" data-go-step="0" class="text-[15px] text-[#66635D] hover:text-[#2C2C2C] bg-transparent border-none p-0 cursor-pointer transition whitespace-nowrap">
+            처음
           </button>
         </div>
       </div>
@@ -413,9 +419,9 @@
     <!-- 구글 시트에서 내용을 불러오는 동안 / 불러오지 못했을 때 보이는 화면 -->
     <div id="sheet-status" class="hidden" style="position:absolute;inset:0;z-index:30;background:var(--bg-paper);">
       <div class="min-h-[100dvh] flex flex-col items-center justify-center text-center px-8">
-        <p id="sheet-status-title" class="font-serif-kr text-[17px] font-semibold text-[#2C2C2C] mb-3" role="status">안내를 불러오는 중입니다</p>
-        <p id="sheet-status-text" class="text-[13px] leading-[1.8] text-[#57544F] mb-6">잠시만 기다려 주세요.</p>
-        <button type="button" id="btn-sheet-retry" class="hidden px-6 py-3 rounded-xl btn-primary-soft font-serif-kr text-[14px] font-semibold">다시 불러오기</button>
+        <p id="sheet-status-title" class="font-serif-kr text-[20px] font-semibold text-[#2C2C2C] mb-3" role="status">안내를 불러오는 중입니다</p>
+        <p id="sheet-status-text" class="text-[17px] leading-[1.8] text-[#57544F] mb-6">잠시만 기다려 주세요.</p>
+        <button type="button" id="btn-sheet-retry" class="hidden px-6 py-3 rounded-xl btn-primary-soft font-serif-kr text-[18px] font-semibold">다시 불러오기</button>
       </div>
     </div>
     <script>
@@ -426,7 +432,7 @@
       <!-- ==========================================
            0. 표지 (Cover Page)
       =========================================== -->
-      <section id="step-0" class="step-view active justify-between px-7 pt-10 pb-8 text-center">
+      <section id="step-0" class="step-view active justify-between px-6 pt-10 pb-8 text-center">
         <!-- 상단 장식선 -->
         <div class="pt-2">
           <div class="flex items-center justify-center gap-2 text-[#B8C7D4]">
@@ -438,30 +444,30 @@
 
         <!-- 중앙 타이틀 영역 -->
         <div class="my-auto py-8">
-          <p id="cover-subtitle" class="font-serif-kr text-xs tracking-[0.14em] text-[#6E6B66] mb-3">2026학년도 교직원 안내</p>
-          <h1 id="cover-title" class="font-serif-kr text-[26px] font-bold text-[#2C2C2C] tracking-tight mb-6">
+          <p id="cover-subtitle" class="font-serif-kr text-[16px] tracking-[0.08em] text-[#5C5954] mb-3">2026학년도 교직원 안내</p>
+          <h1 id="cover-title" class="font-serif-kr text-[31px] font-bold text-[#2C2C2C] tracking-tight mb-6">
             2026 귀속 연말정산
           </h1>
           <div class="w-6 h-[1px] bg-[#C7D3DC] mx-auto mb-6"></div>
-          <p id="cover-greeting" class="font-serif-kr text-[13.5px] leading-[1.95] text-[#57544F]">
+          <p id="cover-greeting" class="font-serif-kr text-[17px] leading-[1.95] text-[#57544F]">
             차분히 따라오시면 어렵지 않게<br />
             마치실 수 있습니다.
           </p>
 
           <!-- 담당자 맞춤 교직원 안내 문구 (비워두면 자동 숨김) -->
           <div id="cover-note-box" class="hidden mt-6 mx-auto max-w-[330px] rounded-2xl bg-[#F4F8FB] border border-[#D2E4F1] px-4 py-3.5 text-left">
-            <p id="cover-note-text" class="text-[12px] leading-[1.7] text-[#4F5D69] m-0"></p>
+            <p id="cover-note-text" class="text-[16px] leading-[1.7] text-[#4F5D69] m-0"></p>
           </div>
         </div>
 
         <!-- 하단 시작 버튼 + 담당자 설정 트리거 -->
         <div class="pb-1">
-          <button type="button" data-go-step="1" class="w-full py-3.5 rounded-xl btn-primary-soft font-serif-kr text-[14.5px] font-semibold tracking-wide">
+          <button type="button" data-go-step="1" class="w-full py-3.5 rounded-xl btn-primary-soft font-serif-kr text-[18px] font-semibold tracking-wide">
             안내 시작하기 &rarr;
           </button>
 
           <div id="settings-trigger-wrap" class="mt-4">
-            <button type="button" id="btn-open-settings" class="inline-flex items-center gap-1 text-[11.5px] text-[#9A968F] hover:text-[#4A7A9E] bg-transparent border-none py-1.5 px-2 cursor-pointer transition">
+            <button type="button" id="btn-open-settings" class="inline-flex items-center gap-1 text-[15px] text-[#66635D] hover:text-[#386789] bg-transparent border-none py-1.5 px-2 cursor-pointer transition">
               <span>⚙</span>
               <span class="underline underline-offset-4 decoration-[#D6D2C9]">담당자 설정 (우리 학교 링크·QR 만들기)</span>
             </button>
@@ -478,11 +484,11 @@
 
           <!-- 상단 파스텔 블루 안내문 박스 -->
           <div id="step1-guide-box" class="rounded-2xl bg-[#EBF4FA] border border-[#D2E4F1] px-5 py-4 mb-4 text-center">
-            <p class="font-serif-kr text-[13px] leading-[1.75] text-[#2C2C2C] mb-3.5">
+            <p class="font-serif-kr text-[17px] leading-[1.75] text-[#2C2C2C] mb-3.5">
               먼저, <span id="step1-guide-name" class="font-semibold">2026년 귀속 연말정산 안내문</span>을<br />
               꼼꼼히 읽어주시기 바랍니다.
             </p>
-            <button type="button" data-link-key="guidePdf" data-link-label="2026년 귀속 연말정산 안내문 PDF" class="w-full py-2.5 px-4 rounded-xl bg-white/95 hover:bg-white border border-[#C6DDF0] text-[#4A7A9E] text-[13px] font-medium flex items-center justify-center gap-1.5 cursor-pointer transition">
+            <button type="button" data-link-key="guidePdf" data-link-label="2026년 귀속 연말정산 안내문 PDF" class="w-full py-2.5 px-4 rounded-xl bg-white/95 hover:bg-white border border-[#C6DDF0] text-[#386789] text-[17px] font-medium flex items-center justify-center gap-1.5 cursor-pointer transition">
               <span>📄</span>
               <span>연말정산 안내문 PDF 보기</span>
             </button>
@@ -492,36 +498,36 @@
           <div class="space-y-3">
             <!-- 제출 기간 -->
             <div id="period-box" class="rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5">
-              <p class="text-[12.5px] text-[#2C2C2C] whitespace-nowrap m-0">
+              <p class="text-[16.5px] text-[#2C2C2C] m-0">
                 <strong class="font-serif-kr font-semibold">제출 기간</strong> : <span id="display-period-text">2027.01.19(화) ~ 01.22(금)</span>
               </p>
             </div>
 
             <!-- 간소화 서비스 -->
             <div id="simple-box" class="rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[12.5px] text-[#2C2C2C] whitespace-nowrap">
+              <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <span class="text-[16.5px] text-[#2C2C2C] whitespace-nowrap">
                   <strong class="font-serif-kr font-semibold">간소화 오픈</strong> : <span id="simple-open-text">2027.01.15(금)</span>
                 </span>
-                <a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer" class="text-[11.5px] text-[#4A7A9E] font-medium underline underline-offset-4 whitespace-nowrap">
+                <a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer" class="text-[15px] text-[#386789] font-medium underline underline-offset-4 whitespace-nowrap">
                   [홈택스 바로가기 &nearr;]
                 </a>
               </div>
-              <p id="simple-note-text" class="mt-1.5 text-[11.5px] text-[#6E6B66]">
+              <p id="simple-note-text" class="mt-1.5 text-[15px] text-[#5C5954]">
                 초기 오류가 잦으니 <strong>1월 18일 이후 이용 권장</strong>
               </p>
             </div>
 
             <!-- 공제 대상 체크리스트 + 국세청 126 문의 카드 -->
             <div class="rounded-xl bg-[#F4F8FB] border border-[#D2E4F1] px-4 py-3.5">
-              <p id="step1-checklist-hint" class="text-[12px] leading-[1.65] text-[#57544F] mb-2.5">
+              <p id="step1-checklist-hint" class="text-[16px] leading-[1.65] text-[#57544F] mb-2.5">
                 공제 대상인지 궁금할 때,
-                <button type="button" data-go-step="5" class="text-[#4A7A9E] font-semibold underline decoration-[#8BB7D8] underline-offset-4 bg-transparent border-none p-0 cursor-pointer hover:text-[#2C2C2C] transition">
+                <button type="button" data-go-step="5" class="text-[#386789] font-semibold underline decoration-[#8BB7D8] underline-offset-4 bg-transparent border-none p-0 cursor-pointer hover:text-[#2C2C2C] transition">
                   연말정산 체크리스트
                 </button>를 활용하시고
               </p>
               <a id="step1-call-link" href="tel:126" class="flex items-center justify-between pt-2 border-t border-[#DCEAF4] group no-underline">
-                <p class="font-serif-kr text-[13.5px] font-semibold text-[#4A7A9E] m-0">
+                <p class="font-serif-kr text-[17px] font-semibold text-[#386789] m-0">
                   기타 자세한 문의는 국번 없이 <span class="underline decoration-[#9CC2DF] underline-offset-4">126</span>
                 </p>
                 <span class="w-7 h-7 rounded-full bg-white border border-[#D2E4F1] flex items-center justify-center text-[#6A99BC] group-hover:bg-[#EBF4FA] transition">
@@ -536,7 +542,7 @@
 
         <!-- 하단 네비게이션 -->
         <div class="pt-6">
-          <button type="button" data-go-step="2" class="w-full py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[14px] font-medium">
+          <button type="button" data-go-step="2" class="w-full py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[18px] font-medium">
             다음: 제출 일정 &rarr;
           </button>
         </div>
@@ -548,7 +554,7 @@
       <section id="step-2" class="step-view justify-between px-6 pt-5 pb-7">
         <div>
           <h2 class="step-title mb-1.5">학년·부서별 제출 일정</h2>
-          <p id="schedule-guide-text" class="text-[12px] text-[#6E6B66] mb-4">
+          <p id="schedule-guide-text" class="text-[16px] text-[#5C5954] mb-4">
             아래 날짜를 터치하시면 해당 제출 대상자를 확인하실 수 있습니다.
           </p>
 
@@ -561,42 +567,42 @@
 
           <!-- 선택된 날짜 상세 표시 카드 -->
           <div id="schedule-detail-card" class="rounded-2xl bg-white border border-[#D2E4F1] px-5 py-5 text-center mb-4 transition-all">
-            <span id="sched-day-badge" class="inline-block px-3 py-0.5 rounded-full bg-[#EBF4FA] text-[#4A7A9E] font-serif-kr text-[12px] font-semibold mb-2.5">
+            <span id="sched-day-badge" class="inline-block px-3 py-0.5 rounded-full bg-[#EBF4FA] text-[#386789] font-serif-kr text-[16px] font-semibold mb-2.5">
               1월 19일 (화)
             </span>
-            <p id="sched-target-text" class="font-serif-kr text-[16.5px] leading-[1.45] font-semibold text-[#2C2C2C] mb-2">
+            <p id="sched-target-text" class="font-serif-kr text-[21px] leading-[1.45] font-semibold text-[#2C2C2C] mb-2">
               1학년 ~ 2학년, 휴직자
             </p>
-            <div class="text-[12px] leading-[1.55] text-[#6E6B66]">
+            <div class="text-[16px] leading-[1.55] text-[#5C5954]">
               <p id="sched-time-text" class="m-0">09:00 ~ 16:00</p>
-              <p id="sched-lunch-text" class="m-0 text-[#4A7A9E] font-medium">점심시간 제외 (12:00~13:00)</p>
+              <p id="sched-lunch-text" class="m-0 text-[#386789] font-medium">점심시간 제외 (12:00~13:00)</p>
             </div>
           </div>
 
           <!-- 방문일 변경 안내 및 취합시트 버튼 -->
           <div id="step2-sheet-box" class="rounded-xl bg-[#F5F3EE] border border-[#E6E2DA] px-4 py-3.5">
             <div id="step2-sheet-link-content">
-              <p id="step2-sheet-link-text" class="text-[12px] leading-[1.6] text-[#57544F] mb-2.5">
+              <p id="step2-sheet-link-text" class="text-[16px] leading-[1.6] text-[#57544F] mb-2.5">
                 대기시간을 줄이기 위해 임의 지정해 두었으나, <strong>방문일 취합시트</strong>에서 예상 방문자 수를 확인하신 뒤 직접 변경하실 수 있습니다.
-                <span class="block text-[11px] text-[#84817B] mt-0.5">* 모바일에서 변경 시 구글시트 앱 설치 필요</span>
+                <span class="block text-[14.5px] text-[#66635D] mt-0.5">* 모바일에서 변경 시 구글시트 앱 설치 필요</span>
               </p>
-              <button type="button" data-link-key="scheduleSheet" data-link-label="연말정산 방문일 취합시트" class="w-full py-2.5 rounded-lg bg-white border border-[#D2E4F1] text-[#4A7A9E] text-[12.5px] font-medium flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#EBF4FA] transition">
+              <button type="button" data-link-key="scheduleSheet" data-link-label="연말정산 방문일 취합시트" class="w-full py-2.5 rounded-lg bg-white border border-[#D2E4F1] text-[#386789] text-[16.5px] font-medium flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#EBF4FA] transition">
                 <span id="step2-sheet-btn-text">방문일 취합시트 열기</span>
                 <span>&nearr;</span>
               </button>
             </div>
             <div id="step2-sheet-alt-content" class="hidden">
-              <p id="step2-sheet-alt-text" class="text-[12px] leading-[1.65] text-[#57544F] m-0 text-center"></p>
+              <p id="step2-sheet-alt-text" class="text-[16px] leading-[1.65] text-[#57544F] m-0 text-center"></p>
             </div>
           </div>
         </div>
 
         <!-- 하단 네비게이션 -->
         <div class="pt-5 grid grid-cols-2 gap-2.5">
-          <button type="button" data-go-step="1" class="py-3.5 rounded-xl btn-ghost-calm font-serif-kr text-[13.5px]">
+          <button type="button" data-go-step="1" class="py-3.5 rounded-xl btn-ghost-calm font-serif-kr text-[17px]">
             &larr; 이전
           </button>
-          <button type="button" data-go-step="3" class="py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[13.5px] font-medium">
+          <button type="button" data-go-step="3" class="py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[17px] font-medium">
             다음: 사전 확인 &rarr;
           </button>
         </div>
@@ -608,7 +614,7 @@
       <section id="step-3" class="step-view justify-between px-6 pt-5 pb-7">
         <div>
           <h2 class="step-title mb-2">나이스(NEIS) 사전 확인</h2>
-          <p class="text-[12px] text-[#6E6B66] mb-5">
+          <p class="text-[16px] text-[#5C5954] mb-5">
             항목을 터치하시면 상세 경로와 유의사항을 확인하실 수 있습니다.
           </p>
 
@@ -620,10 +626,10 @@
 
         <!-- 하단 네비게이션 -->
         <div class="pt-6 grid grid-cols-2 gap-2.5">
-          <button type="button" data-go-step="2" class="py-3.5 rounded-xl btn-ghost-calm font-serif-kr text-[13.5px]">
+          <button type="button" data-go-step="2" class="py-3.5 rounded-xl btn-ghost-calm font-serif-kr text-[17px]">
             &larr; 이전
           </button>
-          <button type="button" data-go-step="4" class="py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[13.5px] font-medium">
+          <button type="button" data-go-step="4" class="py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[17px] font-medium">
             다음: 제출 서류 &rarr;
           </button>
         </div>
@@ -636,15 +642,15 @@
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <h2 class="step-title">제출 서류 체크리스트</h2>
-            <button type="button" id="btn-reset-checklist" class="text-[11px] text-[#84817B] underline underline-offset-2 bg-transparent border-none cursor-pointer">초기화</button>
+            <button type="button" id="btn-reset-checklist" class="text-[14.5px] text-[#66635D] underline underline-offset-2 bg-transparent border-none cursor-pointer">초기화</button>
           </div>
-          <p class="text-[12px] text-[#6E6B66] mb-4">
+          <p class="text-[16px] text-[#5C5954] mb-4">
             준비하신 서류를 터치해 체크해 보세요. (자동 저장)
           </p>
 
           <!-- 전 직원 필수 제출 (JS 동적 렌더링) -->
           <div id="required-docs-section" class="mb-4">
-            <p id="required-docs-title" class="font-serif-kr text-[12px] font-semibold text-[#4A7A9E] mb-2">전 직원 필수 제출 (3종)</p>
+            <p id="required-docs-title" class="font-serif-kr text-[16px] font-semibold text-[#386789] mb-2">전 직원 필수 제출 (3종)</p>
             <div id="required-docs-list" class="rounded-xl bg-white border border-[#E6E2DA] divide-y divide-[#F0EDE6]">
               <!-- JS로 동적 렌더링 -->
             </div>
@@ -652,7 +658,7 @@
 
           <!-- 해당자 추가 제출 (JS 동적 렌더링) -->
           <div id="optional-docs-section">
-            <p class="font-serif-kr text-[12px] font-semibold text-[#6E6B66] mb-2">해당자 추가 제출</p>
+            <p class="font-serif-kr text-[16px] font-semibold text-[#5C5954] mb-2">해당자 추가 제출</p>
             <div id="optional-docs-list" class="rounded-xl bg-white border border-[#E6E2DA] divide-y divide-[#F0EDE6]">
               <!-- JS로 동적 렌더링 -->
             </div>
@@ -661,10 +667,10 @@
 
         <!-- 하단 네비게이션 -->
         <div class="pt-5 grid grid-cols-2 gap-2.5">
-          <button type="button" data-go-step="3" class="py-3.5 rounded-xl btn-ghost-calm font-serif-kr text-[13.5px]">
+          <button type="button" data-go-step="3" class="py-3.5 rounded-xl btn-ghost-calm font-serif-kr text-[17px]">
             &larr; 이전
           </button>
-          <button type="button" data-go-step="5" class="py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[13.5px] font-medium">
+          <button type="button" data-go-step="5" class="py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[17px] font-medium">
             다음: 관련 자료 &rarr;
           </button>
         </div>
@@ -676,7 +682,7 @@
       <section id="step-5" class="step-view justify-between px-6 pt-5 pb-7">
         <div>
           <h2 class="step-title mb-2">관련 자료 및 문의처</h2>
-          <p id="step5-guide-text" class="text-[12px] text-[#6E6B66] mb-5">
+          <p id="step5-guide-text" class="text-[16px] text-[#5C5954] mb-5">
             필요한 안내문과 체크리스트를 내려받아 확인해 주세요.
           </p>
 
@@ -688,11 +694,11 @@
                   📄
                 </span>
                 <div>
-                  <p class="text-[13px] font-medium text-[#2C2C2C]">연말정산 안내문 PDF</p>
-                  <p class="text-[11px] text-[#84817B]">안내문 원문 보기</p>
+                  <p class="text-[17px] font-medium text-[#2C2C2C]">연말정산 안내문 PDF</p>
+                  <p class="text-[14.5px] text-[#66635D]">안내문 원문 보기</p>
                 </div>
               </div>
-              <span class="text-[#84817B] text-xs">&nearr;</span>
+              <span class="text-[#66635D] text-xs">&nearr;</span>
             </button>
 
             <button id="step5-btn-checklist" type="button" data-link-key="checklist" data-link-label="연말정산 자가 체크리스트" class="w-full rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5 flex items-center justify-between hover:border-[#B8C7D4] cursor-pointer transition text-left">
@@ -701,11 +707,11 @@
                   📋
                 </span>
                 <div>
-                  <p class="text-[13px] font-medium text-[#2C2C2C]">연말정산 자가 체크리스트</p>
-                  <p class="text-[11px] text-[#84817B]">공제 대상 여부 자가 점검</p>
+                  <p class="text-[17px] font-medium text-[#2C2C2C]">연말정산 자가 체크리스트</p>
+                  <p class="text-[14.5px] text-[#66635D]">공제 대상 여부 자가 점검</p>
                 </div>
               </div>
-              <span class="text-[#84817B] text-xs">&nearr;</span>
+              <span class="text-[#66635D] text-xs">&nearr;</span>
             </button>
 
             <button id="step5-btn-booklet" type="button" data-link-key="bookletPdf" data-link-label="2026년 연말정산 신고안내 책자 PDF" class="w-full rounded-xl bg-white border border-[#E6E2DA] px-4 py-3.5 flex items-center justify-between hover:border-[#B8C7D4] cursor-pointer transition text-left">
@@ -714,11 +720,11 @@
                   📖
                 </span>
                 <div>
-                  <p class="text-[13px] font-medium text-[#2C2C2C]">2026년 연말정산 신고안내 책자 PDF</p>
-                  <p class="text-[11px] text-[#84817B]">세부 공제 규정 안내</p>
+                  <p class="text-[17px] font-medium text-[#2C2C2C]">2026년 연말정산 신고안내 책자 PDF</p>
+                  <p class="text-[14.5px] text-[#66635D]">세부 공제 규정 안내</p>
                 </div>
               </div>
-              <span class="text-[#84817B] text-xs">&nearr;</span>
+              <span class="text-[#66635D] text-xs">&nearr;</span>
             </button>
 
             <!-- 담당자 추가 자료 링크 (JS 동적 렌더링) -->
@@ -727,8 +733,8 @@
 
           <!-- 국세청 126 전화연결 카드 -->
           <a href="tel:126" class="block rounded-2xl bg-[#EBF4FA] border border-[#D2E4F1] px-5 py-4 text-center no-underline transition hover:bg-[#E1EFF9]">
-            <p class="text-[11.5px] text-[#57544F] mb-1">공제 대상 여부 등 상세 문의</p>
-            <p class="font-serif-kr text-[14.5px] font-semibold text-[#4A7A9E] m-0">
+            <p class="text-[15px] text-[#57544F] mb-1">공제 대상 여부 등 상세 문의</p>
+            <p class="font-serif-kr text-[18px] font-semibold text-[#386789] m-0">
               국세청 상담센터 국번 없이 126 전화연결
             </p>
           </a>
@@ -736,10 +742,10 @@
 
         <!-- 하단 네비게이션 -->
         <div class="pt-6 grid grid-cols-2 gap-2.5">
-          <button type="button" data-go-step="4" class="py-3.5 rounded-xl btn-ghost-calm font-serif-kr text-[13.5px]">
+          <button type="button" data-go-step="4" class="py-3.5 rounded-xl btn-ghost-calm font-serif-kr text-[17px]">
             &larr; 이전
           </button>
-          <button type="button" data-go-step="6" class="py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[13.5px] font-medium">
+          <button type="button" data-go-step="6" class="py-3.5 rounded-xl btn-solid-calm font-serif-kr text-[17px] font-medium">
             안내 마치기
           </button>
         </div>
@@ -748,7 +754,7 @@
       <!-- ==========================================
            6. 엔딩 / 완료 화면 (Complete Page)
       =========================================== -->
-      <section id="step-6" class="step-view justify-between px-7 pt-10 pb-10 text-center">
+      <section id="step-6" class="step-view justify-between px-6 pt-10 pb-10 text-center">
         <div class="pt-2">
           <div class="flex items-center justify-center gap-2 text-[#B8C7D4]">
             <span class="w-10 h-[1px] bg-[#D6D2C9]"></span>
@@ -764,14 +770,14 @@
             </svg>
           </div>
 
-          <h2 class="font-serif-kr text-[19px] font-semibold leading-[1.65] text-[#2C2C2C]">
+          <h2 class="font-serif-kr text-[22px] font-semibold leading-[1.65] text-[#2C2C2C]">
             <span id="end-title">2026 귀속 연말정산 안내</span>를<br />
             모두 확인하셨습니다.
           </h2>
         </div>
 
         <div class="pb-2">
-          <button type="button" data-go-step="0" class="w-full py-3.5 rounded-xl btn-primary-soft font-serif-kr text-[14px] font-medium">
+          <button type="button" data-go-step="0" class="w-full py-3.5 rounded-xl btn-primary-soft font-serif-kr text-[18px] font-medium">
             표지로 돌아가기
           </button>
         </div>
@@ -786,14 +792,14 @@
         <!-- 모달 헤더 -->
         <div class="px-5 py-4 bg-white border-b border-[#ECE8DF] flex items-center justify-between shrink-0">
           <div>
-            <h3 id="settings-modal-title" class="font-serif-kr text-[16px] font-bold text-[#2C2C2C] m-0">
+            <h3 id="settings-modal-title" class="font-serif-kr text-[19px] font-bold text-[#2C2C2C] m-0">
               담당자 맞춤 설정 및 공유
             </h3>
-            <p class="text-[11px] text-[#84817B] mt-0.5 m-0">
+            <p class="text-[14.5px] text-[#66635D] mt-0.5 m-0">
               구글 시트와 연결하면 나중에 내용을 고쳐도 링크가 바뀌지 않습니다.
             </p>
           </div>
-          <button type="button" id="btn-close-settings" class="w-8 h-8 rounded-full bg-[#F5F3EE] hover:bg-[#EAE6DD] text-[#57544F] flex items-center justify-center border-none cursor-pointer transition" aria-label="닫기">
+          <button type="button" id="btn-close-settings" class="shrink-0 w-8 h-8 rounded-full bg-[#F5F3EE] hover:bg-[#EAE6DD] text-[#57544F] flex items-center justify-center border-none cursor-pointer transition" aria-label="닫기">
             ✕
           </button>
         </div>
@@ -801,19 +807,19 @@
         <!-- 모달 스크롤 본문 -->
         <div class="p-5 overflow-y-auto space-y-5 flex-1">
           <!-- file:// 로컬 열기 안내 배너 (로컬 파일로 열었을 때만 표시) -->
-          <div id="local-file-notice" class="hidden rounded-xl bg-[#FFF9EB] border border-[#F0DFB4] px-3.5 py-3 text-[11.5px] leading-[1.6] text-[#7A5E21]">
+          <div id="local-file-notice" class="hidden rounded-xl bg-[#FFF9EB] border border-[#F0DFB4] px-3.5 py-3 text-[15px] leading-[1.6] text-[#7A5E21]">
             <strong>💡 공유 전 참고:</strong> 현재 내 컴퓨터 파일(<code>file://</code>)로 열려 있습니다. 다른 교직원에게 링크나 QR을 공유하려면 이 HTML 파일을 <strong>Cloudflare Pages</strong>나 <strong>Netlify Drop</strong> 등에 한 번만 올려주세요. 한 번 올려두면 타 학교 담당자분들도 호스팅 없이 바로 사용하실 수 있습니다.
           </div>
 
           <!-- 구글 시트 연결 -->
           <div class="space-y-3">
-            <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] border-b border-[#E6E2DA] pb-1.5 m-0">
+            <p class="font-serif-kr text-[17px] font-semibold text-[#386789] border-b border-[#E6E2DA] pb-1.5 m-0">
               구글 시트로 우리 학교 링크 만들기
             </p>
-            <a id="link-template" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-3 rounded-xl btn-primary-soft text-center text-[12.5px] font-semibold no-underline">
+            <a id="link-template" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-3 rounded-xl btn-primary-soft text-center text-[16.5px] font-semibold no-underline">
               양식 시트 복사하기 &nearr;
             </a>
-            <ol class="text-[12px] leading-[1.75] text-[#57544F] m-0 pl-5 list-decimal">
+            <ol class="text-[16px] leading-[1.75] text-[#57544F] m-0 pl-5 list-decimal">
               <li>양식 시트의 <strong>사본</strong>을 만들어 우리 학교 내용으로 고칩니다.</li>
               <li>시트 오른쪽 위 <strong>공유</strong>에서 “링크가 있는 모든 사용자 · 뷰어”로 바꿉니다.</li>
               <li>시트를 연 화면의 주소를 복사해 아래 칸에 붙여넣습니다.</li>
@@ -822,20 +828,20 @@
               <label for="cfg-sheet-url" class="cfg-label">내 구글 시트 주소</label>
               <input type="url" id="cfg-sheet-url" class="cfg-input" placeholder="https://docs.google.com/spreadsheets/d/..." autocomplete="off" />
             </div>
-            <button type="button" id="btn-connect-sheet" class="w-full py-3 rounded-xl btn-solid-calm font-serif-kr text-[13.5px] font-semibold">
+            <button type="button" id="btn-connect-sheet" class="w-full py-3 rounded-xl btn-solid-calm font-serif-kr text-[17px] font-semibold">
               확인하고 링크 만들기
             </button>
-            <p id="sheet-connect-msg" class="hidden rounded-xl border px-3.5 py-3 text-[12px] leading-[1.7] m-0" role="status"></p>
+            <p id="sheet-connect-msg" class="hidden rounded-xl border px-3.5 py-3 text-[16px] leading-[1.7] m-0" role="status"></p>
           </div>
 
           <div id="share-slot-sheet"></div>
 
           <details id="manual-settings" class="rounded-xl border border-[#E6E2DA] bg-[#F5F3EE]">
-          <summary class="px-3.5 py-3 text-[12px] font-medium text-[#6E6B66] cursor-pointer">시트 없이 직접 입력해서 만들기 (고치면 링크가 바뀝니다)</summary>
+          <summary class="px-3.5 py-3 text-[16px] font-medium text-[#5C5954] cursor-pointer">시트 없이 직접 입력해서 만들기 (고치면 링크가 바뀝니다)</summary>
           <div class="p-3.5 pt-1 space-y-5 bg-[#FAF9F6] rounded-b-xl">
           <!-- 1. 기본 정보 -->
           <div class="space-y-3">
-            <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] border-b border-[#E6E2DA] pb-1.5 m-0">
+            <p class="font-serif-kr text-[17px] font-semibold text-[#386789] border-b border-[#E6E2DA] pb-1.5 m-0">
               1. 기본 정보 및 제출 시간
             </p>
             <div>
@@ -845,7 +851,7 @@
             <div>
               <label for="cfg-cover-note" class="cfg-label">표지 하단 교직원 안내 문구 (수정 가능)</label>
               <textarea id="cfg-cover-note" rows="3" class="cfg-input resize-none" placeholder="예: 제출 장소는 2층 행정실입니다.&#10;문의: 행정실 내선 123"></textarea>
-              <p class="text-[10.5px] text-[#84817B] mt-1 m-0">
+              <p class="text-[13.5px] text-[#66635D] mt-1 m-0">
                 표지 “차분히 따라오시면…” 문구 아래에 표시됩니다. 비워두면 자동으로 숨겨지며, 짧게 작성하실수록 QR 인식이 깔끔합니다.
               </p>
             </div>
@@ -868,10 +874,10 @@
           <!-- 2. 외부 링크 (기본 4종 + 추가 링크) -->
           <div class="space-y-3">
             <div class="border-b border-[#E6E2DA] pb-1.5">
-              <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] m-0">
+              <p class="font-serif-kr text-[17px] font-semibold text-[#386789] m-0">
                 2. 자료 및 시트 링크 (구글드라이브 등)
               </p>
-              <p class="text-[11px] text-[#84817B] mt-1 m-0">
+              <p class="text-[14.5px] text-[#66635D] mt-1 m-0">
                 링크를 비워두면 교직원 화면(배포 링크·QR)에서 해당 버튼·안내 박스가 자동으로 숨겨집니다.
               </p>
             </div>
@@ -879,21 +885,21 @@
               <label for="cfg-link-guide" class="cfg-label">① 연말정산 안내문 PDF 링크</label>
               <div class="flex items-center gap-1.5">
                 <input type="url" id="cfg-link-guide" class="cfg-input flex-1" placeholder="https://... (비우면 자동 숨김)" />
-                <button type="button" data-clear-input="cfg-link-guide" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#84817B] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
+                <button type="button" data-clear-input="cfg-link-guide" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#66635D] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
               </div>
             </div>
             <div>
               <label for="cfg-link-sheet" class="cfg-label">② 방문일 취합시트 (구글시트) 링크</label>
               <div class="flex items-center gap-1.5">
                 <input type="url" id="cfg-link-sheet" class="cfg-input flex-1" placeholder="https://docs.google.com/spreadsheets/..." />
-                <button type="button" data-clear-input="cfg-link-sheet" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#84817B] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
+                <button type="button" data-clear-input="cfg-link-sheet" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#66635D] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
               </div>
               <div class="mt-2 pl-2 border-l-2 border-[#D2E4F1]">
-                <label for="cfg-sheet-alt" class="text-[11px] font-semibold text-[#57544F] block mb-1">
+                <label for="cfg-sheet-alt" class="text-[14.5px] font-semibold text-[#57544F] block mb-1">
                   ↳ 취합시트 미사용 시 대체 안내 문구 (선택)
                 </label>
                 <textarea id="cfg-sheet-alt" rows="2" class="cfg-input resize-none" placeholder="예: 방문일 변경 문의는 행정실(내선 000)로 연락해 주세요."></textarea>
-                <p class="text-[10.5px] text-[#84817B] mt-1 m-0">
+                <p class="text-[13.5px] text-[#66635D] mt-1 m-0">
                   시트 링크와 이 문구를 모두 비워두면 Step 2의 변경 안내 박스 전체가 숨겨집니다.
                 </p>
               </div>
@@ -902,22 +908,22 @@
               <label for="cfg-link-checklist" class="cfg-label">③ 연말정산 자가 체크리스트 링크</label>
               <div class="flex items-center gap-1.5">
                 <input type="url" id="cfg-link-checklist" class="cfg-input flex-1" placeholder="https://... (비우면 자동 숨김)" />
-                <button type="button" data-clear-input="cfg-link-checklist" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#84817B] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
+                <button type="button" data-clear-input="cfg-link-checklist" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#66635D] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
               </div>
             </div>
             <div>
               <label for="cfg-link-booklet" class="cfg-label">④ 2026년 연말정산 신고안내 책자 PDF 링크</label>
               <div class="flex items-center gap-1.5">
                 <input type="url" id="cfg-link-booklet" class="cfg-input flex-1" placeholder="https://... (비우면 자동 숨김)" />
-                <button type="button" data-clear-input="cfg-link-booklet" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#84817B] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
+                <button type="button" data-clear-input="cfg-link-booklet" class="shrink-0 w-8 h-9 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#66635D] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" title="링크 비우기" aria-label="링크 비우기">✕</button>
               </div>
             </div>
 
             <!-- 추가 자료 링크 -->
             <div class="pt-2 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-[11.5px] font-semibold text-[#57544F]">추가 자료 링크 (Step 5에 표시)</span>
-                <button type="button" id="btn-add-extra-link" class="text-[11.5px] font-semibold text-[#4A7A9E] bg-[#EBF4FA] hover:bg-[#DCEBF6] border border-[#D2E4F1] rounded-lg px-2.5 py-1 cursor-pointer transition">
+                <span class="text-[15px] font-semibold text-[#57544F]">추가 자료 링크 (Step 5에 표시)</span>
+                <button type="button" id="btn-add-extra-link" class="text-[15px] font-semibold text-[#386789] bg-[#EBF4FA] hover:bg-[#DCEBF6] border border-[#D2E4F1] rounded-lg px-2.5 py-1 cursor-pointer transition">
                   + 링크 추가
                 </button>
               </div>
@@ -930,10 +936,10 @@
           <!-- 3. 학년·부서별 제출 일정 (1~N일 자유 설정) -->
           <div class="space-y-3">
             <div class="flex items-center justify-between border-b border-[#E6E2DA] pb-1.5">
-              <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] m-0">
+              <p class="font-serif-kr text-[17px] font-semibold text-[#386789] m-0">
                 3. 학년·부서별 제출 일정 (Step 2)
               </p>
-              <button type="button" id="btn-add-schedule" class="text-[11.5px] font-semibold text-[#4A7A9E] bg-[#EBF4FA] hover:bg-[#DCEBF6] border border-[#D2E4F1] rounded-lg px-2.5 py-1 cursor-pointer transition">
+              <button type="button" id="btn-add-schedule" class="text-[15px] font-semibold text-[#386789] bg-[#EBF4FA] hover:bg-[#DCEBF6] border border-[#D2E4F1] rounded-lg px-2.5 py-1 cursor-pointer transition">
                 + 날짜 추가
               </button>
             </div>
@@ -945,10 +951,10 @@
           <!-- 4. 나이스(NEIS) 사전 확인 편집 (Step 3) -->
           <div class="space-y-3">
             <div class="flex items-center justify-between border-b border-[#E6E2DA] pb-1.5">
-              <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] m-0">
+              <p class="font-serif-kr text-[17px] font-semibold text-[#386789] m-0">
                 4. 나이스(NEIS) 사전 확인 (Step 3)
               </p>
-              <button type="button" id="btn-add-neis" class="text-[11.5px] font-semibold text-[#4A7A9E] bg-[#EBF4FA] hover:bg-[#DCEBF6] border border-[#D2E4F1] rounded-lg px-2.5 py-1 cursor-pointer transition">
+              <button type="button" id="btn-add-neis" class="text-[15px] font-semibold text-[#386789] bg-[#EBF4FA] hover:bg-[#DCEBF6] border border-[#D2E4F1] rounded-lg px-2.5 py-1 cursor-pointer transition">
                 + 항목 추가
               </button>
             </div>
@@ -959,15 +965,15 @@
 
           <!-- 5. 제출 서류 체크리스트 편집 (Step 4) -->
           <div class="space-y-3">
-            <p class="font-serif-kr text-[13px] font-semibold text-[#4A7A9E] border-b border-[#E6E2DA] pb-1.5 m-0">
+            <p class="font-serif-kr text-[17px] font-semibold text-[#386789] border-b border-[#E6E2DA] pb-1.5 m-0">
               5. 제출 서류 체크리스트 (Step 4)
             </p>
 
             <!-- 필수 서류 -->
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-[11.5px] font-semibold text-[#57544F]">전 직원 필수 제출</span>
-                <button type="button" id="btn-add-req-doc" class="text-[11px] font-medium text-[#4A7A9E] bg-[#EBF4FA] hover:bg-[#DCEBF6] border border-[#D2E4F1] rounded-lg px-2 py-0.5 cursor-pointer transition">
+                <span class="text-[15px] font-semibold text-[#57544F]">전 직원 필수 제출</span>
+                <button type="button" id="btn-add-req-doc" class="text-[14.5px] font-medium text-[#386789] bg-[#EBF4FA] hover:bg-[#DCEBF6] border border-[#D2E4F1] rounded-lg px-2 py-0.5 cursor-pointer transition">
                   + 필수 서류 추가
                 </button>
               </div>
@@ -979,8 +985,8 @@
             <!-- 추가 서류 -->
             <div class="space-y-2 pt-1">
               <div class="flex items-center justify-between">
-                <span class="text-[11.5px] font-semibold text-[#57544F]">해당자 추가 제출</span>
-                <button type="button" id="btn-add-opt-doc" class="text-[11px] font-medium text-[#6E6B66] bg-[#F5F3EE] hover:bg-[#EAE6DD] border border-[#E6E2DA] rounded-lg px-2 py-0.5 cursor-pointer transition">
+                <span class="text-[15px] font-semibold text-[#57544F]">해당자 추가 제출</span>
+                <button type="button" id="btn-add-opt-doc" class="text-[14.5px] font-medium text-[#5C5954] bg-[#F5F3EE] hover:bg-[#EAE6DD] border border-[#E6E2DA] rounded-lg px-2 py-0.5 cursor-pointer transition">
                   + 추가 서류 추가
                 </button>
               </div>
@@ -992,10 +998,10 @@
 
           <!-- 생성 버튼 -->
           <div class="pt-1 space-y-2">
-            <button type="button" id="btn-generate-share" class="w-full py-3 rounded-xl btn-solid-calm font-serif-kr text-[13.5px] font-semibold">
+            <button type="button" id="btn-generate-share" class="w-full py-3 rounded-xl btn-solid-calm font-serif-kr text-[17px] font-semibold">
               공유 링크 및 QR 만들기
             </button>
-            <button type="button" id="btn-reset-defaults" class="w-full py-2.5 rounded-xl btn-ghost-calm text-[12px]">
+            <button type="button" id="btn-reset-defaults" class="w-full py-2.5 rounded-xl btn-ghost-calm text-[16px]">
               기본값으로 초기화
             </button>
           </div>
@@ -1007,24 +1013,24 @@
           <!-- 공유 결과 영역 (생성 후 표시) -->
           <div id="share-result-box" class="hidden rounded-2xl bg-[#EBF4FA] border border-[#D2E4F1] p-4 space-y-3.5">
             <div class="text-center">
-              <p class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C] m-0">
+              <p class="font-serif-kr text-[17px] font-semibold text-[#2C2C2C] m-0">
                 우리 학교 전용 공유 링크 &amp; QR 코드
               </p>
-              <p class="text-[11px] text-[#57544F] mt-1 m-0">
+              <p class="text-[14.5px] text-[#57544F] mt-1 m-0">
                 아래 주소나 QR 코드를 가정통신문·메신저로 공유해 주세요.
               </p>
-              <p class="text-[11px] text-[#4A7A9E] font-medium mt-1 m-0">
+              <p class="text-[14.5px] text-[#386789] font-medium mt-1 m-0">
                 배포된 링크·QR로 접속하면 설정 버튼이 자동으로 숨겨집니다. 비워둔 링크는 배포 화면에서 자동으로 숨겨지며, 대체 안내 문구를 입력한 경우 해당 문구로 표시됩니다.
               </p>
-              <p id="default-url-notice" class="hidden text-[11px] text-[#7A5E21] bg-[#FFF9EB] border border-[#F0DFB4] rounded-lg px-2.5 py-1.5 mt-2 m-0">
+              <p id="default-url-notice" class="hidden text-[14.5px] text-[#7A5E21] bg-[#FFF9EB] border border-[#F0DFB4] rounded-lg px-2.5 py-1.5 mt-2 m-0">
                 변경된 설정이 없어 공용 기본 주소가 생성되었습니다.
               </p>
             </div>
 
             <!-- 생성된 URL 표시 -->
             <div>
-              <textarea id="generated-url-output" readonly rows="2" class="w-full rounded-lg bg-white border border-[#C6DDF0] p-2.5 text-[11px] text-[#4A7A9E] break-all resize-none outline-none"></textarea>
-              <button type="button" id="btn-copy-url" class="mt-2 w-full py-2.5 rounded-xl bg-white hover:bg-[#F7FBFE] border border-[#C6DDF0] text-[#4A7A9E] text-[12.5px] font-semibold cursor-pointer transition">
+              <textarea id="generated-url-output" readonly rows="2" class="w-full rounded-lg bg-white border border-[#C6DDF0] p-2.5 text-[14.5px] text-[#386789] break-all resize-none outline-none"></textarea>
+              <button type="button" id="btn-copy-url" class="mt-2 w-full py-2.5 rounded-xl bg-white hover:bg-[#F7FBFE] border border-[#C6DDF0] text-[#386789] text-[16.5px] font-semibold cursor-pointer transition">
                 📋 공유 링크 복사하기
               </button>
             </div>
@@ -1032,7 +1038,7 @@
             <!-- QR 코드 미리보기 및 저장 -->
             <div class="bg-white rounded-xl border border-[#D2E4F1] p-4 flex flex-col items-center">
               <canvas id="qr-canvas" class="max-w-full h-auto rounded-lg"></canvas>
-              <button type="button" id="btn-download-qr" class="mt-3 w-full py-2.5 rounded-xl btn-solid-calm text-[12.5px] font-medium">
+              <button type="button" id="btn-download-qr" class="mt-3 w-full py-2.5 rounded-xl btn-solid-calm text-[16.5px] font-medium">
                 ⬇ QR 코드 이미지 저장 (PNG)
               </button>
             </div>
@@ -1042,7 +1048,7 @@
     </div>
 
     <!-- 안내 토스트 메시지 -->
-    <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[90%] max-w-[390px] bg-[#2C2C2C]/95 text-white text-[12px] leading-[1.55] px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 text-center">
+    <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[90%] max-w-[390px] bg-[#2C2C2C]/95 text-white text-[16px] leading-[1.55] px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 text-center">
     </div>
   </div>
 
@@ -1590,7 +1596,7 @@
           <span class="check-box mt-0.5 w-4 h-4 rounded border border-[#B8C7D4] flex items-center justify-center shrink-0 transition">
             <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
           </span>
-          <span class="check-text text-[12.5px] leading-[1.5] text-[#2C2C2C]">${formatMultilineSafe(text)}</span>
+          <span class="check-text text-[16.5px] leading-[1.5] text-[#2C2C2C]">${formatMultilineSafe(text)}</span>
         `;
         div.addEventListener('click', () => {
           div.classList.toggle('checked');
@@ -1633,7 +1639,7 @@
       if (!linkTextEl.dataset.base) linkTextEl.dataset.base = linkTextEl.innerHTML;
       linkTextEl.innerHTML = activeConfig.fromSheet && altText
         ? altText.split(/\r?\n/).map((line) => /^\s*[*＊]/.test(line)
-            ? `<span class="block text-[11px] text-[#84817B] mt-0.5">${formatMultilineSafe(line)}</span>`
+            ? `<span class="block text-[14.5px] text-[#66635D] mt-0.5">${formatMultilineSafe(line)}</span>`
             : `<span class="block">${formatMultilineSafe(line) || '&nbsp;'}</span>`).join('')
         : linkTextEl.dataset.base;
       const sheetTitle = (activeConfig.linkTexts && activeConfig.linkTexts.scheduleSheet && activeConfig.linkTexts.scheduleSheet[0]) || '방문일 취합시트';
@@ -1792,6 +1798,7 @@
       renderFixedLinkTexts();
       renderExtraLinks();
       renderOptionalLinkVisibility();
+      fitLines();
     }
 
     // 자료 버튼의 제목·설명 (시트에서 고친 경우 반영, 비어 있으면 기본 문구)
@@ -1830,9 +1837,9 @@
         }).join('');
 
         if (hasPath) {
-          bodyHtml += `<span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#4A7A9E] text-[11px] font-medium mb-1">경로</span><br />${formatMultilineSafe(item.path)}`;
+          bodyHtml += `<span class="inline-block px-2 py-0.5 rounded bg-[#EBF4FA] text-[#386789] text-[14.5px] font-medium mb-1">경로</span><br />${formatMultilineSafe(item.path)}`;
           if (hasNote) {
-            bodyHtml += `<div class="mt-2 p-2.5 rounded-lg bg-[#FAF9F6] text-[11.5px] text-[#6E6B66] space-y-1">${formatNoteHanging(item.note)}</div>`;
+            bodyHtml += `<div class="mt-2 p-2.5 rounded-lg bg-[#FAF9F6] text-[15px] text-[#5C5954] space-y-1">${formatNoteHanging(item.note)}</div>`;
           }
         } else if (hasNote) {
           bodyHtml += `<div class="space-y-1.5">${formatNoteHanging(item.note)}</div>`;
@@ -1840,13 +1847,13 @@
 
         wrapper.innerHTML = `
           <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left bg-transparent border-none cursor-pointer">
-            <span class="font-serif-kr text-[13.5px] font-semibold text-[#2C2C2C]">${formatMultilineSafe(item.title || '확인 항목')}</span>
-            <svg class="accordion-chevron w-4 h-4 text-[#84817B] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <span class="font-serif-kr text-[17px] font-semibold text-[#2C2C2C]">${formatMultilineSafe(item.title || '확인 항목')}</span>
+            <svg class="accordion-chevron w-4 h-4 text-[#66635D] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
           <div class="accordion-content px-4">
-            <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[12px] leading-[1.65] text-[#57544F]">
+            <div class="pb-3.5 pt-1 border-t border-[#F0EDE6] text-[16px] leading-[1.65] text-[#57544F]">
               ${bodyHtml}
             </div>
           </div>
@@ -1884,11 +1891,11 @@
               📎
             </span>
             <div>
-              <p class="text-[13px] font-medium text-[#2C2C2C]">${formatMultilineSafe(title)}</p>
-              <p class="text-[11px] text-[#84817B]">${formatMultilineSafe(desc)}</p>
+              <p class="text-[17px] font-medium text-[#2C2C2C]">${formatMultilineSafe(title)}</p>
+              <p class="text-[14.5px] text-[#66635D]">${formatMultilineSafe(desc)}</p>
             </div>
           </div>
-          <span class="text-[#84817B] text-xs">&nearr;</span>
+          <span class="text-[#66635D] text-xs">&nearr;</span>
         `;
         btn.addEventListener('click', () => {
           const safeUrl = normalizeSafeUrl(item.url);
@@ -1948,6 +1955,7 @@
       incoming.style.opacity = '1';
 
       currentStep = targetIdx;
+      fitLines();
 
       const topHeader = document.getElementById('top-header');
       if (targetIdx >= 1 && targetIdx <= 5) {
@@ -1975,6 +1983,57 @@
       }, 460);
     };
 
+    // 마지막 줄에 글자가 조금만 남으면 자간을 살짝 좁혀 한 줄 줄이고, 안 되면 줄 길이를 고르게 나눕니다.
+    // 띄어쓰기가 붙어 보이지 않도록 단어 사이는 조금 넓혀 둡니다.
+    const FIT_LEVELS = [['-0.02em', '0.02em'], ['-0.035em', '0.03em'], ['-0.05em', '0.04em']];
+
+    function measureLines(el) {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const lines = [];
+      Array.from(range.getClientRects()).forEach((r) => {
+        if (r.width < 1) return;
+        const mid = (r.top + r.bottom) / 2;
+        const line = lines.find((l) => Math.abs(l.mid - mid) < r.height * 0.6);
+        if (line) {
+          line.left = Math.min(line.left, r.left);
+          line.right = Math.max(line.right, r.right);
+        } else {
+          lines.push({ mid, left: r.left, right: r.right });
+        }
+      });
+      const last = lines[lines.length - 1];
+      return { count: lines.length, lastWidth: last ? last.right - last.left : 0 };
+    }
+
+    function fitLines() {
+      const step = document.getElementById(`step-${currentStep}`);
+      if (!step) return;
+      step.querySelectorAll('p, .check-text').forEach((el) => {
+        if (!el.offsetParent || el.querySelector('p, button, br')) return;
+        el.style.letterSpacing = '';
+        el.style.wordSpacing = '';
+        el.classList.remove('fit-balance');
+        el.style.textWrap = 'wrap';
+        const base = measureLines(el);
+        if (base.count < 2 || base.lastWidth > el.clientWidth * 0.3) {
+          el.style.textWrap = '';
+          return;
+        }
+        const fitted = base.count === 2 && FIT_LEVELS.some(([letter, word]) => {
+          el.style.letterSpacing = letter;
+          el.style.wordSpacing = word;
+          return measureLines(el).count < base.count;
+        });
+        if (!fitted) {
+          el.style.letterSpacing = '';
+          el.style.wordSpacing = '';
+          el.style.textWrap = '';
+          el.classList.add('fit-balance');
+        }
+      });
+    }
+
     // 2. Step 2 타임라인 날짜 선택
     window.selectScheduleDate = function(idx) {
       const targetIdx = Number(idx);
@@ -1987,6 +2046,7 @@
       if (data) {
         document.getElementById('sched-day-badge').textContent = data.dayLabel;
         document.getElementById('sched-target-text').innerHTML = formatMultilineSafe(data.targetText);
+        fitLines();
       }
     };
 
@@ -2074,24 +2134,24 @@
         card.className = 'rounded-xl bg-white border border-[#E6E2DA] p-3 space-y-2';
         card.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold text-[#4A7A9E]">${idx + 1}일차</span>
-            <button type="button" class="btn-del-sched text-[11px] text-[#9A968F] hover:text-[#D9534F] bg-transparent border-none cursor-pointer px-1 ${draftSchedule.length <= 1 ? 'opacity-30 pointer-events-none' : ''}">
+            <span class="text-[14.5px] font-semibold text-[#386789]">${idx + 1}일차</span>
+            <button type="button" class="btn-del-sched text-[14.5px] text-[#66635D] hover:text-[#D9534F] bg-transparent border-none cursor-pointer px-1 ${draftSchedule.length <= 1 ? 'opacity-30 pointer-events-none' : ''}">
               삭제
             </button>
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="text-[10.5px] text-[#84817B] block mb-1">짧은 날짜</label>
-              <input type="text" class="cfg-input !py-1.5 !px-2 text-[12px]" data-sched-short="${idx}" placeholder="1.19" />
+              <label class="text-[13.5px] text-[#66635D] block mb-1">짧은 날짜</label>
+              <input type="text" class="cfg-input !py-1.5 !px-2 text-[16px]" data-sched-short="${idx}" placeholder="1.19" />
             </div>
             <div class="col-span-2">
-              <label class="text-[10.5px] text-[#84817B] block mb-1">상세 날짜 (배지 표시)</label>
-              <input type="text" class="cfg-input !py-1.5 !px-2 text-[12px]" data-sched-day="${idx}" placeholder="1월 19일 (화)" />
+              <label class="text-[13.5px] text-[#66635D] block mb-1">상세 날짜 (배지 표시)</label>
+              <input type="text" class="cfg-input !py-1.5 !px-2 text-[16px]" data-sched-day="${idx}" placeholder="1월 19일 (화)" />
             </div>
           </div>
           <div>
-            <label class="text-[10.5px] text-[#84817B] block mb-1">제출 대상자 (줄바꿈 가능)</label>
-            <textarea rows="2" class="cfg-input !py-1.5 !px-2 text-[12px] resize-none" data-sched-target="${idx}" placeholder="1학년 ~ 2학년, 휴직자"></textarea>
+            <label class="text-[13.5px] text-[#66635D] block mb-1">제출 대상자 (줄바꿈 가능)</label>
+            <textarea rows="2" class="cfg-input !py-1.5 !px-2 text-[16px] resize-none" data-sched-target="${idx}" placeholder="1학년 ~ 2학년, 휴직자"></textarea>
           </div>
         `;
         container.appendChild(card);
@@ -2128,8 +2188,8 @@
         const row = document.createElement('div');
         row.className = 'flex items-center gap-1.5';
         row.innerHTML = `
-          <input type="text" class="cfg-input !py-2 !px-2.5 text-[12px] flex-1" placeholder="제출 서류명을 입력하세요" />
-          <button type="button" class="shrink-0 w-8 h-8 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#84817B] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" aria-label="항목 삭제">
+          <input type="text" class="cfg-input !py-2 !px-2.5 text-[16px] flex-1" placeholder="제출 서류명을 입력하세요" />
+          <button type="button" class="shrink-0 w-8 h-8 rounded-lg bg-[#F5F3EE] hover:bg-[#FDECEC] text-[#66635D] hover:text-[#D9534F] border border-[#E6E2DA] flex items-center justify-center text-xs cursor-pointer transition" aria-label="항목 삭제">
             ✕
           </button>
         `;
@@ -2179,24 +2239,24 @@
         card.className = 'rounded-xl bg-white border border-[#E6E2DA] p-3 space-y-2';
         card.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold text-[#4A7A9E]">추가 링크 ${idx + 1}</span>
-            <button type="button" class="btn-del-extra text-[11px] text-[#9A968F] hover:text-[#D9534F] bg-transparent border-none cursor-pointer px-1">
+            <span class="text-[14.5px] font-semibold text-[#386789]">추가 링크 ${idx + 1}</span>
+            <button type="button" class="btn-del-extra text-[14.5px] text-[#66635D] hover:text-[#D9534F] bg-transparent border-none cursor-pointer px-1">
               삭제
             </button>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-[10.5px] text-[#84817B] block mb-1">자료 제목</label>
-              <input type="text" class="cfg-input !py-1.5 !px-2 text-[12px]" data-extra-title="${idx}" placeholder="예: 자주 묻는 질문" />
+              <label class="text-[13.5px] text-[#66635D] block mb-1">자료 제목</label>
+              <input type="text" class="cfg-input !py-1.5 !px-2 text-[16px]" data-extra-title="${idx}" placeholder="예: 자주 묻는 질문" />
             </div>
             <div>
-              <label class="text-[10.5px] text-[#84817B] block mb-1">설명 (선택)</label>
-              <input type="text" class="cfg-input !py-1.5 !px-2 text-[12px]" data-extra-desc="${idx}" placeholder="예: Q&A 모음" />
+              <label class="text-[13.5px] text-[#66635D] block mb-1">설명 (선택)</label>
+              <input type="text" class="cfg-input !py-1.5 !px-2 text-[16px]" data-extra-desc="${idx}" placeholder="예: Q&A 모음" />
             </div>
           </div>
           <div>
-            <label class="text-[10.5px] text-[#84817B] block mb-1">링크 주소 (URL)</label>
-            <input type="url" class="cfg-input !py-1.5 !px-2 text-[12px]" data-extra-url="${idx}" placeholder="https://..." />
+            <label class="text-[13.5px] text-[#66635D] block mb-1">링크 주소 (URL)</label>
+            <input type="url" class="cfg-input !py-1.5 !px-2 text-[16px]" data-extra-url="${idx}" placeholder="https://..." />
           </div>
         `;
         container.appendChild(card);
@@ -2230,22 +2290,22 @@
         card.className = 'rounded-xl bg-white border border-[#E6E2DA] p-3 space-y-2';
         card.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold text-[#4A7A9E]">항목 ${idx + 1}</span>
-            <button type="button" class="btn-del-neis text-[11px] text-[#9A968F] hover:text-[#D9534F] bg-transparent border-none cursor-pointer px-1">
+            <span class="text-[14.5px] font-semibold text-[#386789]">항목 ${idx + 1}</span>
+            <button type="button" class="btn-del-neis text-[14.5px] text-[#66635D] hover:text-[#D9534F] bg-transparent border-none cursor-pointer px-1">
               삭제
             </button>
           </div>
           <div>
-            <label class="text-[10.5px] text-[#84817B] block mb-1">항목 제목</label>
-            <input type="text" class="cfg-input !py-1.5 !px-2 text-[12px]" data-neis-title="${idx}" placeholder="예: 1. 주소지 확인" />
+            <label class="text-[13.5px] text-[#66635D] block mb-1">항목 제목</label>
+            <input type="text" class="cfg-input !py-1.5 !px-2 text-[16px]" data-neis-title="${idx}" placeholder="예: 1. 주소지 확인" />
           </div>
           <div>
-            <label class="text-[10.5px] text-[#84817B] block mb-1">나이스 경로 (선택)</label>
-            <input type="text" class="cfg-input !py-1.5 !px-2 text-[12px]" data-neis-path="${idx}" placeholder="예: NEIS > 나의메뉴 > 연말정산 > ..." />
+            <label class="text-[13.5px] text-[#66635D] block mb-1">나이스 경로 (선택)</label>
+            <input type="text" class="cfg-input !py-1.5 !px-2 text-[16px]" data-neis-path="${idx}" placeholder="예: NEIS > 나의메뉴 > 연말정산 > ..." />
           </div>
           <div>
-            <label class="text-[10.5px] text-[#84817B] block mb-1">상세 안내 / 참고 문구 (선택 · 줄바꿈 가능)</label>
-            <textarea rows="2" class="cfg-input !py-1.5 !px-2 text-[12px] resize-none" data-neis-note="${idx}" placeholder="추가 안내나 유의사항을 입력하세요"></textarea>
+            <label class="text-[13.5px] text-[#66635D] block mb-1">상세 안내 / 참고 문구 (선택 · 줄바꿈 가능)</label>
+            <textarea rows="2" class="cfg-input !py-1.5 !px-2 text-[16px] resize-none" data-neis-note="${idx}" placeholder="추가 안내나 유의사항을 입력하세요"></textarea>
           </div>
         `;
         container.appendChild(card);
@@ -2609,6 +2669,14 @@
       document.getElementById('btn-download-qr').addEventListener('click', downloadQRCardPNG);
 
       loadChecklistState();
+
+      // 글꼴을 다 불러온 뒤, 화면 크기가 바뀐 뒤에 줄을 다시 맞춥니다.
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLines);
+      let fitTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(fitTimer);
+        fitTimer = setTimeout(fitLines, 150);
+      });
     });
   </script>
 </body>
